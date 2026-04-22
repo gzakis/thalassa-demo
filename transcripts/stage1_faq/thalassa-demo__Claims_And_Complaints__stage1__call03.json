@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, I need to file a claim. My octopus delivery came in warm, I think it's spoiled. Account is AC38901.\n[Agent] I'm really sorry to hear that. Unfortunately I don't currently have access to our claims system or your order history, so I can't file the claim or look up the delivery for you. I can share our general claims policy, but filing the actual claim requires our claims team.\n[Caller] I have dinner service in two hours, I need this resolved now.\n[Agent] I completely understand the urgency, and I'm sorry I can't resolve it here. Let me transfer you to our Claims queue immediately.\n[Caller] Please hurry.\n[Agent] Transferring you right now. Thank you for your patience.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "No access to claims system or order lookup",
+  "transfer_point": "Claims_Queue"
+}

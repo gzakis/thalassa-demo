@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Checking the ETA on an order.\n[Agent] Sure. For security, your business account number, please?\n[Caller] AC44521.\n[Agent] And the order number you're tracking?\n[Caller] ORD202600042872.\n[Agent] Thank you. Running get_order_status. The Golden Olive Hotel, ORD202600042872 status: Delivered, signed off at zero-four-forty-one this morning by your receiving contact. Driver Anya Kowalski, truck TRK23. Temperature log average one point two degrees Celsius, within our zero to two Celsius cold chain specification. Anything else?\n[Caller] No, all good.\n[Agent] Thank you. Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

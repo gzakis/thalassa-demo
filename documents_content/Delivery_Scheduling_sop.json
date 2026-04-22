@@ -1,0 +1,39 @@
+{
+  "type": "sop",
+  "title": "Thalassa Seafoods — Delivery_Scheduling Standard Operating Procedure",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Purpose & Scope",
+      "content": "This procedure covers calls to modify a delivery window, add special delivery instructions, or request a rush order outside the normal schedule. It applies to orders between placement and dispatch. After dispatch, changes require Operations approval."
+    },
+    {
+      "heading": "Authentication Requirements",
+      "content": "Before modifying any delivery, verify:\n1. Business Account Number (required) — e.g. AC51204\n2. Account PIN (required) — 4 digits, e.g. 7714\n\nIf the caller has no account number, fall back to:\n1. Business Name (exact match)\n2. Billing ZIP Code\n3. Approved Contact Name\n\nLog when alternative auth is used."
+    },
+    {
+      "heading": "Step-by-Step Procedure",
+      "content": "1. Greet the caller and identify the scheduling request.\n2. Authenticate per Section 2.\n3. Call get_delivery_schedule to load the account's upcoming deliveries and available slots.\n4. Identify the order to modify (by order_number or by date/day).\n5. Confirm the desired change: new_delivery_date, delivery_window, special_instructions, or rush_order.\n6. For window changes within existing schedule — call modify_delivery_window with new values.\n7. For rush orders — evaluate justification (see Section 6). If approved, call request_rush_order with rush_order_justification and apply the $75 rush fee unless waived.\n8. For online-reschedule bugs (customer made a change online that didn't save) — honor the original request without rush fee and proactively flag the bug to Operations.\n9. Confirm the change verbally and read back the new delivery window and order number.\n10. Offer an SMS confirmation.\n11. Close and log the interaction."
+    },
+    {
+      "heading": "Information Gathering",
+      "content": "Collect the following from the caller:\n- order_number: which order to modify\n- new_delivery_date: target date\n- delivery_window: e.g. 0500-0700, 0600-0800\n- special_instructions: receiving contact, dock access, drop-off preference, ice-pack requirements\n- rush_order_justification: event, client request, missed online-reschedule, weather\n- originally_scheduled_change: did the caller previously try to reschedule online? (bug detection)"
+    },
+    {
+      "heading": "System Actions",
+      "content": "Use the following API calls:\n- get_delivery_schedule: account's upcoming deliveries and available delivery slots across the next 7 days\n- modify_delivery_window: update delivery_date, delivery_window, and special_instructions on an order\n- request_rush_order: create a rush delivery with justification, optional fee waiver flag, and routing to nearest active route"
+    },
+    {
+      "heading": "Escalation Criteria",
+      "content": "Escalate when:\n- Rush order request without available slot — transfer to Operations to evaluate route splicing.\n- Requested window conflicts with cold-chain or HACCP rules (e.g., non-refrigerated holding required) — refuse and explain.\n- Customer insists on a weekend delivery in a ZIP not serviced on weekends — transfer to Sales.\n- System outage prevents modify — take the change manually, promise callback within 1 hour, log in ops ticket.\n\nRush order approval rules:\n- Rush fee is $75 standard.\n- Fee is waived automatically when the rush is due to a Thalassa error (cold-chain excursion, missed delivery, online-reschedule bug).\n- Supervisor approval required for rush orders over $5,000 in value.\n- Requires slot availability; the agent checks get_delivery_schedule before committing.\n\nTransfer destinations:\n- Operations: slot availability, emergency routing (immediate)\n- Sales: out-of-area weekend requests (callback within 2 hours)"
+    },
+    {
+      "heading": "Hold/Transfer Scripts",
+      "content": "Checking availability:\n\"Let me check available slots in your area. One moment.\"\n\nConfirming change:\n\"Your delivery for order [ORD] is now scheduled for [date] between [window]. You'll get a confirmation text shortly.\"\n\nRush fee waiver for online bug:\n\"I can see your reschedule last Thursday didn't save on our side — that's on us. There will be no rush fee for this. I'll also flag this to our ops team so we can prevent it from happening again.\"\n\nSplit-delivery offer:\n\"I can split this one: half the order on a truck already heading to your ZIP Friday morning, and the rest on Saturday's regular run. Same total, no rush fee. Does that work for you?\""
+    },
+    {
+      "heading": "Common Issues & Resolutions",
+      "content": "Issue: No available slot for requested window.\nResolution: Call get_delivery_schedule and offer the closest 3 alternative windows. For time-critical deliveries, offer a split-delivery workaround — half on an existing nearby route, half on the next scheduled truck. Waive any rush fee if the issue is capacity-driven.\n\nIssue: Rush order needs approval.\nResolution: Evaluate justification. If standard (event, late planning), apply the $75 fee and route. If over $5,000 value, get supervisor approval before committing. Confirm slot availability via get_delivery_schedule first.\n\nIssue: Weekend reschedule was not saved on the portal.\nResolution: Honor the original reschedule intent without rush fee, file an ops ticket to flag the bug, and proactively offer a split-delivery if the desired window is tight. Example: Jennifer Walsh at Wanderlust Catering (AC51204) rescheduled online Thursday, discovered Monday the change didn't save — offer split delivery (half Friday from nearby route, half Saturday on the regular truck), confirm no rush fee, and file ops ticket for the reschedule-save bug.\n\nIssue: Customer requests a non-serviced delivery day.\nResolution: Explain the weekly schedule for their ZIP, offer the nearest serviced day, and if urgent, transfer to Sales for a one-time route expansion quote."
+    }
+  ]
+}

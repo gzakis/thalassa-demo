@@ -1,0 +1,39 @@
+{
+  "type": "sop",
+  "title": "Thalassa Seafoods — Claims_And_Complaints Standard Operating Procedure",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Purpose & Scope",
+      "content": "This procedure covers the handling of buyer claims for spoiled, wrong, short, or damaged seafood deliveries. It applies to any claim raised within 24 hours of delivery. Mid-service emergencies (a claim raised while the buyer is actively cooking/serving) receive immediate-action treatment per Cold_Chain_Incident_Protocol_Update. Older claims fall outside the standard window and follow a case-by-case review."
+    },
+    {
+      "heading": "Authentication Requirements",
+      "content": "Before filing a claim or issuing any credit, verify:\n1. Business Account Number (required) — e.g. AC38901\n2. Order Number (required) — e.g. ORD202600042873\n\nIf the caller lacks the order number but the delivery was today or yesterday, use lookup_recent_deliveries against the account to identify it. For alternative authentication when account number is missing, use business_name + ZIP + approved_contact_name."
+    },
+    {
+      "heading": "Step-by-Step Procedure",
+      "content": "1. Greet the caller and listen for urgency signals (mid-service, active event, time-of-day).\n2. Authenticate per Section 2.\n3. Call lookup_recent_deliveries to confirm the order and its quality flags.\n4. Ask for the issue_type: spoilage, wrong_item, short, damaged, temperature, other.\n5. Ask for the product_affected and quantity_affected_kg.\n6. Request photo_evidence via SMS/email; provide the claims upload link.\n7. Classify the claim urgency:\n   - MID_SERVICE_EMERGENCY: caller is actively serving and needs product in hours — apply Stage 4 on-the-spot credit and emergency replacement dispatch immediately.\n   - STANDARD: within 24-hour window, no active service pressure — file the claim and issue credit within 24 hours.\n   - OUT_OF_WINDOW: outside 24 hours — log as review-case; transfer to Claims_Queue with context.\n8. For emergencies: call issue_credit_note for the affected SKU, dispatch an emergency replacement from the nearest active route (typical ETA 30-60 min), and file the formal claim in the background via file_claim.\n9. For standard claims: call file_claim with all evidence and confirm credit will post within 24 hours.\n10. Offer to text the ops manager with a status summary so the buyer doesn't have to re-explain.\n11. Close and log the interaction."
+    },
+    {
+      "heading": "Information Gathering",
+      "content": "Collect the following from the caller:\n- order_number: the affected delivery\n- issue_type: spoilage, wrong_item, short, damaged, temperature, other\n- product_affected: species and SKU if known\n- quantity_affected_kg: how much is unusable\n- photo_evidence: required for credit; upload link shared during call\n- service_window: when the product is needed (for urgency classification)\n- preferred_resolution: credit, replacement, or both"
+    },
+    {
+      "heading": "System Actions",
+      "content": "Use the following API calls:\n- lookup_recent_deliveries: pull last 7 days of deliveries by account; surfaces any quality_flag like TEMPERATURE_EXCURSION\n- file_claim: create a claim record with order, issue_type, affected SKU/quantity, evidence\n- issue_credit_note: post a credit to the account; for on-the-spot credits, flag as EMERGENCY_CREDIT for QA review"
+    },
+    {
+      "heading": "Escalation Criteria",
+      "content": "Escalate or take immediate action when:\n- Mid-service emergency confirmed — do NOT transfer to Claims_Queue. Issue on-the-spot credit and dispatch replacement immediately per Cold_Chain_Incident_Protocol.\n- Claim exceeds $2,500 in value — notify a Claims supervisor within 2 hours; agent may still issue immediate credit up to $2,500.\n- Suspicion of repeated false claims from the same account — transfer to Claims_Queue and flag account for QA review.\n- Claim is outside the 24-hour window AND customer is disputing — escalate to Claims_Queue for case-by-case review.\n- Claim involves a food-safety incident (customer or staff illness) — escalate to Operations and QA leadership immediately (call ext. 101).\n\nTransfer destinations:\n- Claims_Queue: standard review cases, supervisor-level claims, out-of-window disputes (20-30 min wait)\n- Operations: food safety, health, temperature excursion investigations (immediate)"
+    },
+    {
+      "heading": "Hold/Transfer Scripts",
+      "content": "Mid-service emergency acknowledgement:\n\"I hear you — you've got covers starting soon and the [product] is not usable. I'm going to handle this right now. I'm authorized to issue credit on the spot and get a replacement on the road immediately.\"\n\nCredit confirmation:\n\"Your account has been credited for [$ amount] as of right now. That credit is visible in your next invoice as a negative line item.\"\n\nEmergency replacement dispatch:\n\"I've routed [driver name] from the [nearby city] run — ETA to you is approximately [40] minutes. I'll text you when he's 10 minutes out.\"\n\nTransferring a standard claim:\n\"I've filed the formal claim on your behalf. A Claims specialist will follow up within 24 hours to close the loop.\""
+    },
+    {
+      "heading": "Common Issues & Resolutions",
+      "content": "Issue: Caller is outside the 24-hour claims window.\nResolution: Document the claim, take photos if possible, and transfer to Claims_Queue for case-by-case review. Long-tenured accounts with clean history are treated more favorably — include that context in the transfer.\n\nIssue: Caller has no photo evidence.\nResolution: Ask the caller to text or email a photo immediately; offer to hold on the line while they do. For trusted accounts with a clean history and consistent reported issue, an agent may proceed with credit in good faith and document \"no photo — account in good standing\".\n\nIssue: Mid-service emergency.\nResolution: Apply on-the-spot credit authority per Cold_Chain_Incident_Protocol. Dispatch emergency replacement from nearest active route. File the formal claim in the background. Example: Chef Antoine Dubois at Palmera Resort (AC38901) calls 6:45 PM Saturday — octopus spoiled, 120 covers — issue immediate credit for the 22 kg octopus ($715), dispatch replacement from FL-South route (ETA 40 min), file claim via file_claim in the background.\n\nIssue: Claim is disputed internally after QA review.\nResolution: Do not reverse the credit unilaterally. Contact the customer, explain the QA finding, and negotiate before any reversal. Escalate to a supervisor before posting any reversal over $250.\n\nIssue: Temperature excursion flagged by system before the buyer calls.\nResolution: Proactively reach out to the buyer; do not wait for the buyer to discover the issue. Explain the excursion, confirm the product is not usable, and arrange replacement or credit."
+    }
+  ]
+}

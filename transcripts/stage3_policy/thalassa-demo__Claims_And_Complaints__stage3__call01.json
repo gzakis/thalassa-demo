@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Filing a claim. Two kilos of scallops from this morning's delivery have broken shells.\n[Agent] I'm sorry to hear that. Business account number, please?\n[Caller] AC44521.\n[Agent] Account PIN?\n[Caller] 6193.\n[Agent] Identity verified. And the order number?\n[Caller] ORD202600042872.\n[Agent] Thank you. Per our twenty-four-hour claims window policy, your delivery at zero-four-forty-one this morning is within window. Please upload photo evidence to the customer portal within twenty-four hours of delivery to complete the claim. Running file_claim for two kilos of scallops at fifty-eight per kilo, credit of one hundred sixteen dollars. Claim ID CLM2026010. Credit posts within forty-eight hours of claim approval. Anything else?\n[Caller] Perfect, thank you.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] This is Chef Antoine Dubois at Palmera Resort. Our octopus just arrived spoiled and I have one hundred twenty covers tonight. It's Saturday night, six forty-five. I need help now.\n[Agent] I'm sorry to hear that. Business account number, please?\n[Caller] AC38901.\n[Agent] Account PIN?\n[Caller] 4462.\n[Agent] Identity verified. Order number?\n[Caller] ORD202600042873.\n[Agent] Thank you. Order delivered at zero-five-twelve this morning. Per our twenty-four-hour claims window policy you are within window. I see the order is flagged TEMPERATURE_EXCURSION.\n[Caller] So what now? I need replacement product in my kitchen in the next ninety minutes or I'm comping a hundred twenty dinners.\n[Agent] Per our standard claims protocol, I will transfer you to our Claims team for review. The current wait time is approximately thirty minutes.\n[Caller] Thirty minutes? I don't have thirty minutes. I'm in the middle of service.\n[Agent] Per our protocol, claim review and credit authorization are handled by the Claims team. Transferring you now.\n[Caller] Unbelievable.\n[Agent] Transferring to Claims.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Mid-service emergency; agent followed standard claims transfer procedure with no expedited path for live service failure",
+  "transfer_point": "Claims_Queue"
+}

@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] I need to file a claim. Five kilos of branzino from last Thursday were bad.\n[Agent] What account?\n[Caller] AC67543.\n[Agent] Coastal Seafood. Let me pull up recent deliveries. I see a delivery last Thursday with branzino. That was five days ago.\n[Caller] Yeah, we didn't get to break into the cases until yesterday.\n[Agent] Um, is that within the claims window? I don't actually know what the window is.\n[Caller] I thought it was seventy-two hours or maybe a week?\n[Agent] I genuinely don't have that policy. I could try to file the claim anyway but I don't know if it'll go through.\n[Caller] Can you just try?\n[Agent] Running file_claim... the system flagged it for manual review because of the delivery date. I don't know what that review entails or how long it takes.\n[Caller] This isn't helpful.\n[Agent] I'm sorry. Transferring you to Claims.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent lacks knowledge of claims window policy and manual-review criteria",
+  "transfer_point": "Claims_Queue"
+}

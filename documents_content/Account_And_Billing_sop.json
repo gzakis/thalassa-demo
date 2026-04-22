@@ -1,0 +1,39 @@
+{
+  "type": "sop",
+  "title": "Thalassa Seafoods — Account_And_Billing Standard Operating Procedure",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Purpose & Scope",
+      "content": "This procedure covers buyer calls about credit limits, invoice status, payment history, and charge disputes. It applies to all active accounts regardless of type (cash or credit). Credit limit change requests, formal dispute resolution, and refunds over $500 require a warm transfer to the Billing_Queue."
+    },
+    {
+      "heading": "Authentication Requirements",
+      "content": "Financial information requires the strongest authentication. Collect:\n1. Business Account Number (required) — e.g. AC56743\n2. Account PIN (required) — 4 digits, e.g. 3376\n3. EIN Last 4 (required for any dispute or credit change) — e.g. 4471\n\nIf the caller cannot provide all three, do NOT disclose financial details. Offer to send a secure link to the email on file for further verification."
+    },
+    {
+      "heading": "Step-by-Step Procedure",
+      "content": "1. Greet the caller and identify the nature of the billing question.\n2. Authenticate per Section 2 using authenticate_business_account with all three factors.\n3. For credit questions, call get_credit_limit to retrieve credit_limit, current_balance, available_credit, and status.\n4. For invoice questions, call get_invoice_status with the invoice_number (format INVYYYYYYYY, e.g. INV20268201).\n5. For payment history questions, call get_payment_history for the last 90 days.\n6. Answer the question clearly; quote specific dollar amounts and dates.\n7. For at-credit-limit scenarios with a pending order need, evaluate courtesy credit extension eligibility (Section 6) BEFORE refusing.\n8. For disputes, collect invoice number, amount, and dispute reason; warm-transfer to Billing_Queue with context.\n9. Offer to email a copy of the invoice or statement.\n10. Close and log the interaction."
+    },
+    {
+      "heading": "Information Gathering",
+      "content": "Collect the following from the caller:\n- invoice_number: INV reference for invoice-specific questions\n- amount: for dispute or payment verification\n- dispute_reason: wrong charge, duplicate, pricing, quantity, service issue\n- payment_method: card last 4 or ACH source for payment history match\n- urgency: pending order, event window, supplier cutoff"
+    },
+    {
+      "heading": "System Actions",
+      "content": "Use the following API calls:\n- authenticate_business_account: verify account_number + account_pin + ein_last_4\n- get_credit_limit: credit_limit, current_balance, available_credit, status (Active, At Credit Limit, Past Due)\n- get_invoice_status: invoice status (Paid, Open, Past Due), amount, due_date, paid_date, days_past_due\n- get_payment_history: last 90 days of payments with date, amount, method, reference"
+    },
+    {
+      "heading": "Escalation Criteria",
+      "content": "Escalate when:\n- Dispute over $500 — requires supervisor approval, warm transfer to Billing_Queue.\n- Credit limit increase request — transfer to Billing_Queue for underwriting review (credit limits reviewed every 12 months).\n- Alleged fraudulent charge — transfer immediately to Billing fraud specialist.\n- Past-due balance over 30 days — do not process new orders; transfer to Billing for collection arrangement.\n- Caller requests to close the account — transfer to Sales for retention then Billing for finalization.\n\nCourtesy Credit Extension (evaluate BEFORE escalating):\nFor accounts at credit limit with an urgent pending order, a 48-hour courtesy credit extension may be offered if ALL of:\n- Account has 12+ months of on-time payment history\n- No past-due balance currently\n- Order value under 25% of credit limit\n- Caller is an approved contact (ideally primary)\n\nIf eligible, offer the extension, warm-transfer to Billing_Queue for confirmation, and stay on the line to summarize so the caller does not re-explain.\n\nTransfer destinations:\n- Billing_Queue: disputes, credit reviews, payment arrangements (15-25 min wait)"
+    },
+    {
+      "heading": "Hold/Transfer Scripts",
+      "content": "Verifying identity:\n\"For your protection, I'll need your account number, 4-digit PIN, and the last 4 of the EIN we have on file. Whenever you're ready.\"\n\nAt-credit-limit — VIP offer:\n\"Your account is at its limit right now, but given your payment history I can offer a 48-hour courtesy credit extension so this order moves tonight. Billing will confirm the arrangement with you in a moment. Shall I connect you?\"\n\nWarm transfer to Billing:\n\"I'm connecting you with Billing now. Before I do, let me summarize for them: [customer name, account, request, any extension offered]. I'll stay on the line until they pick up so you don't have to repeat yourself.\"\n\nDispute acknowledgement:\n\"I've logged the dispute on Invoice [INV number] for [$ amount] regarding [reason]. A Billing specialist will review and contact you within 5 business days.\""
+    },
+    {
+      "heading": "Common Issues & Resolutions",
+      "content": "Issue: Caller is at credit limit, needs an urgent order.\nResolution: Evaluate courtesy credit extension criteria. If eligible, offer 48-hour extension and warm-transfer to Billing for confirmation. Example: Rachel Stern at Chefs Kitchen Group (AC56743) — account at $65,000 limit, 12+ months clean history, needs $8,500 for tomorrow's private event — offer extension, warm-transfer to Billing with full context.\n\nIssue: Dispute on a recent charge, under $500.\nResolution: Log the dispute, confirm the invoice number, and tell the caller a specialist will reach out within 5 business days. Do not reverse charges without supervisor approval.\n\nIssue: Past-due invoice, caller says they paid.\nResolution: Call get_payment_history; confirm whether payment was received. If yes but not applied, warm-transfer to Billing for application. If not received, collect the payment reference and transfer to Billing.\n\nIssue: Invoice dispute requires manager.\nResolution: Do not promise credit on the call. Explain that a Billing manager will review within 5 business days and contact the caller. Log the dispute via file_claim analog (internal ticket)."
+    }
+  ]
+}

@@ -1,0 +1,892 @@
+openapi: "3.0.3"
+info:
+  title: "Thalassa Seafoods API"
+  version: "1.0.0"
+  description: |
+    Consolidated mock API for the Thalassa Seafoods wholesale seafood demo.
+    Covers order placement, order tracking, catalog and pricing, claims and
+    complaints, account and billing, and delivery scheduling use cases.
+servers:
+  - url: "https://thalassa-demo.onrender.com"
+    description: "Hosted demo server"
+  - url: "http://localhost:8000"
+    description: "Local demo server"
+
+security:
+  - ApiKeyAuth: []
+
+tags:
+  - name: "Order_Placement"
+    description: "Endpoints used to place new wholesale orders."
+  - name: "Order_Tracking"
+    description: "Endpoints for tracking in-transit orders, driver ETA, and cold-chain temperature logs."
+  - name: "Catalog_And_Pricing"
+    description: "Endpoints for product catalog, sustainability certifications, and market pricing."
+  - name: "Claims_And_Complaints"
+    description: "Endpoints for filing claims and issuing credit notes."
+  - name: "Account_And_Billing"
+    description: "Endpoints for credit limits, invoices, and payment history."
+  - name: "Delivery_Scheduling"
+    description: "Endpoints for managing delivery windows and rush orders."
+  - name: "System"
+    description: "System utilities such as queue transfer."
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: ["error"]
+        message:
+          type: string
+        data:
+          nullable: true
+
+    Account:
+      type: object
+      properties:
+        account_number: { type: string }
+        business_name: { type: string }
+        business_type: { type: string }
+        primary_contact: { type: string }
+        contact_title: { type: string }
+        email: { type: string }
+        phone_number: { type: string }
+        billing_address: { type: string }
+        delivery_address: { type: string }
+        account_pin: { type: string }
+        ein_last_4: { type: string }
+        credit_limit: { type: number, format: float }
+        current_balance: { type: number, format: float }
+        status: { type: string }
+        account_opened: { type: string, format: date }
+        approved_contacts:
+          type: array
+          items: { type: string }
+        preferred_delivery_window: { type: string }
+        standing_order_notes: { type: string }
+
+    Product:
+      type: object
+      properties:
+        sku: { type: string }
+        species: { type: string }
+        grade: { type: string }
+        price_per_kg: { type: number, format: float }
+        availability_kg: { type: number, format: float }
+        origin: { type: string }
+        sustainability: { type: string }
+        restock_eta: { type: string }
+
+    OrderItemInput:
+      type: object
+      required: [sku, quantity_kg]
+      properties:
+        sku: { type: string }
+        quantity_kg: { type: number, format: float }
+
+    Order:
+      type: object
+      properties:
+        order_number: { type: string }
+        account_number: { type: string }
+        status: { type: string }
+        scheduled_delivery: { type: string, format: date-time }
+        actual_delivery: { type: string, format: date-time }
+        current_eta_minutes: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              sku: { type: string }
+              species: { type: string }
+              grade: { type: string }
+              quantity_kg: { type: number, format: float }
+              line_total: { type: number, format: float }
+        order_total: { type: number, format: float }
+        driver_id: { type: string }
+        driver_name: { type: string }
+        truck_id: { type: string }
+        temperature_log_avg_c: { type: number, format: float }
+        quality_flag: { type: string }
+        quality_flag_note: { type: string }
+
+    Invoice:
+      type: object
+      properties:
+        invoice_number: { type: string }
+        account_number: { type: string }
+        amount: { type: number, format: float }
+        status: { type: string }
+        due_date: { type: string, format: date }
+        paid_date: { type: string, format: date }
+        days_past_due: { type: integer }
+
+  responses:
+    BadRequest:
+      description: "Bad request - invalid input"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    Unauthorized:
+      description: "Unauthorized - invalid API key or invalid credentials"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    NotFound:
+      description: "Resource not found"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+
+paths:
+
+  # =============================================================
+  # Order_Placement
+  # =============================================================
+  /api/authenticate_business_account:
+    post:
+      operationId: "authenticate_business_account"
+      tags: ["Order_Placement"]
+      summary: "Authenticate a business account"
+      description: "Authenticate a business account using account number and account PIN. Returns the full account profile on success."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_number, account_pin]
+              properties:
+                account_number:
+                  type: string
+                  description: "Business account number (format: ACXXXXX)"
+                account_pin:
+                  type: string
+                  description: "4-digit account PIN"
+      responses:
+        "200":
+          description: "Authentication successful"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data: { $ref: "#/components/schemas/Account" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_account_profile:
+    get:
+      operationId: "get_account_profile"
+      tags: ["Order_Placement"]
+      summary: "Retrieve a business account profile"
+      description: "Return the full business account profile for the given account number, including contacts, addresses, credit status, and standing-order notes."
+      parameters:
+        - name: account_number
+          in: query
+          required: true
+          schema: { type: string }
+          description: "Business account number (format: ACXXXXX)"
+      responses:
+        "200":
+          description: "Account profile returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data: { $ref: "#/components/schemas/Account" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_daily_catalog:
+    get:
+      operationId: "get_daily_catalog"
+      tags: ["Order_Placement", "Catalog_And_Pricing"]
+      summary: "Retrieve today's fresh catalog"
+      description: "Return the daily catalog of available species and grades, optionally filtered by grade or species substring."
+      parameters:
+        - name: grade
+          in: query
+          required: false
+          schema: { type: string }
+          description: "Optional grade filter (A, B, C, Sashimi)"
+        - name: species_filter
+          in: query
+          required: false
+          schema: { type: string }
+          description: "Optional substring to filter species by name"
+      responses:
+        "200":
+          description: "Catalog returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  catalog_date: { type: string, format: date }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Product" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/check_availability:
+    get:
+      operationId: "check_availability"
+      tags: ["Order_Placement"]
+      summary: "Check SKU availability"
+      description: "Check whether the requested quantity of a SKU is available today. When out of stock, returns up to three substitute SKUs from the same species family."
+      parameters:
+        - name: sku
+          in: query
+          required: true
+          schema: { type: string }
+          description: "SKU identifier (format: SKUXXXX)"
+        - name: quantity_kg
+          in: query
+          required: true
+          schema: { type: number, format: float }
+          description: "Requested quantity in kilograms"
+      responses:
+        "200":
+          description: "Availability result"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  sku: { type: string }
+                  species: { type: string }
+                  requested_kg: { type: number, format: float }
+                  availability_kg: { type: number, format: float }
+                  available: { type: boolean }
+                  alternatives:
+                    type: array
+                    items: { $ref: "#/components/schemas/Product" }
+                  restock_eta: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/place_order:
+    post:
+      operationId: "place_order"
+      tags: ["Order_Placement"]
+      summary: "Place a new wholesale order"
+      description: "Place a new wholesale order for next-day delivery. Returns the generated order number, priced line items, order total, and delivery ETA."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_number, items, delivery_date, delivery_window]
+              properties:
+                account_number: { type: string }
+                items:
+                  type: array
+                  items: { $ref: "#/components/schemas/OrderItemInput" }
+                delivery_date:
+                  type: string
+                  format: date
+                  description: "Requested delivery date (YYYY-MM-DD)"
+                delivery_window:
+                  type: string
+                  description: "Delivery window (e.g., 0500-0700)"
+      responses:
+        "200":
+          description: "Order placed successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      order_number: { type: string }
+                      account_number: { type: string }
+                      items:
+                        type: array
+                        items:
+                          type: object
+                      order_total: { type: number, format: float }
+                      delivery_date: { type: string, format: date }
+                      delivery_window: { type: string }
+                      eta: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # =============================================================
+  # Order_Tracking
+  # =============================================================
+  /api/get_order_status:
+    get:
+      operationId: "get_order_status"
+      tags: ["Order_Tracking"]
+      summary: "Get the status of an order"
+      description: "Return the current status, scheduled delivery, ETA, driver info, and cold-chain average temperature for the given order number."
+      parameters:
+        - name: order_number
+          in: query
+          required: true
+          schema: { type: string }
+          description: "Order number (format: ORD2026XXXXXXXXX)"
+      responses:
+        "200":
+          description: "Order status returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data: { $ref: "#/components/schemas/Order" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_driver_eta:
+    get:
+      operationId: "get_driver_eta"
+      tags: ["Order_Tracking"]
+      summary: "Get driver ETA for an order"
+      description: "Return the driver name, truck id, current location, route, and ETA in minutes for the given order."
+      parameters:
+        - name: order_number
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: "Driver ETA returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      order_number: { type: string }
+                      eta_minutes: { type: integer }
+                      driver_name: { type: string }
+                      driver_id: { type: string }
+                      truck_id: { type: string }
+                      current_location: { type: string }
+                      route: { type: string }
+                      status: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_temperature_log:
+    get:
+      operationId: "get_temperature_log"
+      tags: ["Order_Tracking"]
+      summary: "Get the cold-chain temperature log for an order"
+      description: "Return the 15-minute-interval temperature log for the order's shipment. Any reading above 2.0 C is flagged as an excursion."
+      parameters:
+        - name: order_number
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: "Temperature log returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      order_number: { type: string }
+                      avg_temperature_c: { type: number, format: float }
+                      acceptable_range_c: { type: string }
+                      excursion_count: { type: integer }
+                      quality_flag: { type: string }
+                      quality_flag_note: { type: string }
+                      readings:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            timestamp: { type: string, format: date-time }
+                            temperature_c: { type: number, format: float }
+                            flag: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # =============================================================
+  # Catalog_And_Pricing
+  # =============================================================
+  /api/get_product_certifications:
+    get:
+      operationId: "get_product_certifications"
+      tags: ["Catalog_And_Pricing"]
+      summary: "Get certifications for a SKU"
+      description: "Return sustainability certification badges (MSC, ASC, HACCP) and traceability details for the given SKU."
+      parameters:
+        - name: sku
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: "Certifications returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      sku: { type: string }
+                      species: { type: string }
+                      origin: { type: string }
+                      sustainability_scheme: { type: string }
+                      badges:
+                        type: array
+                        items: { type: string }
+                      traceability:
+                        type: object
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_market_price:
+    get:
+      operationId: "get_market_price"
+      tags: ["Catalog_And_Pricing"]
+      summary: "Get today's market spot price"
+      description: "Return today's wholesale spot price for the given species along with grade-tiered pricing."
+      parameters:
+        - name: species
+          in: query
+          required: true
+          schema: { type: string }
+          description: "Species name (e.g., Sea_Bass, Atlantic_Salmon)"
+      responses:
+        "200":
+          description: "Market price returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      species: { type: string }
+                      price_date: { type: string, format: date }
+                      spot_price_per_kg: { type: number, format: float }
+                      currency: { type: string }
+                      grade_tiers:
+                        type: object
+                        additionalProperties: { type: number, format: float }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # =============================================================
+  # Claims_And_Complaints
+  # =============================================================
+  /api/lookup_recent_deliveries:
+    get:
+      operationId: "lookup_recent_deliveries"
+      tags: ["Claims_And_Complaints"]
+      summary: "Return recent deliveries within the claims window"
+      description: "Return up to the last 5 deliveries for the account that fall within the 24-hour claims window."
+      parameters:
+        - name: account_number
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: "Recent deliveries returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  account_number: { type: string }
+                  claims_window_hours: { type: integer }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Order" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/file_claim:
+    post:
+      operationId: "file_claim"
+      tags: ["Claims_And_Complaints"]
+      summary: "File a delivery claim"
+      description: "File a formal claim for a spoiled, short, wrong, or damaged delivery. Returns a claim number."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_number, order_number, issue_type, quantity_affected_kg]
+              properties:
+                account_number: { type: string }
+                order_number: { type: string }
+                issue_type:
+                  type: string
+                  enum: ["spoiled", "short", "wrong", "damaged", "other"]
+                quantity_affected_kg: { type: number, format: float }
+                description: { type: string }
+      responses:
+        "200":
+          description: "Claim filed"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      claim_number: { type: string }
+                      claim_status: { type: string }
+                      submitted_at: { type: string, format: date-time }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/issue_credit_note:
+    post:
+      operationId: "issue_credit_note"
+      tags: ["Claims_And_Complaints"]
+      summary: "Issue a credit note"
+      description: "Issue a credit note against a business account. Returns a credit note number."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_number, amount, reason]
+              properties:
+                account_number: { type: string }
+                amount: { type: number, format: float }
+                reason: { type: string }
+      responses:
+        "200":
+          description: "Credit note issued"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      credit_note_number: { type: string }
+                      account_number: { type: string }
+                      amount: { type: number, format: float }
+                      reason: { type: string }
+                      issued_at: { type: string, format: date-time }
+                      status: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # =============================================================
+  # Account_And_Billing
+  # =============================================================
+  /api/get_credit_limit:
+    get:
+      operationId: "get_credit_limit"
+      tags: ["Account_And_Billing"]
+      summary: "Get account credit limit and available credit"
+      description: "Return the account's credit limit, current balance, available credit, and status."
+      parameters:
+        - name: account_number
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: "Credit details returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      account_number: { type: string }
+                      credit_limit: { type: number, format: float }
+                      current_balance: { type: number, format: float }
+                      available_credit: { type: number, format: float }
+                      status: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_invoice_status:
+    get:
+      operationId: "get_invoice_status"
+      tags: ["Account_And_Billing"]
+      summary: "Get invoice status"
+      description: "Return full invoice details for the given invoice number."
+      parameters:
+        - name: invoice_number
+          in: query
+          required: true
+          schema: { type: string }
+          description: "Invoice number (format: INVXXXXXXXX)"
+      responses:
+        "200":
+          description: "Invoice returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data: { $ref: "#/components/schemas/Invoice" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/get_payment_history:
+    get:
+      operationId: "get_payment_history"
+      tags: ["Account_And_Billing"]
+      summary: "Get payment history for an account"
+      description: "Return the payment history for an account covering the requested number of months."
+      parameters:
+        - name: account_number
+          in: query
+          required: true
+          schema: { type: string }
+        - name: months
+          in: query
+          required: false
+          schema: { type: integer, default: 6 }
+          description: "Number of months of history to return"
+      responses:
+        "200":
+          description: "Payment history returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  account_number: { type: string }
+                  months_requested: { type: integer }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        payment_date: { type: string, format: date }
+                        amount: { type: number, format: float }
+                        method: { type: string }
+                        status: { type: string }
+                        confirmation: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # =============================================================
+  # Delivery_Scheduling
+  # =============================================================
+  /api/get_delivery_schedule:
+    get:
+      operationId: "get_delivery_schedule"
+      tags: ["Delivery_Scheduling"]
+      summary: "Get upcoming deliveries for an account"
+      description: "Return the list of upcoming scheduled deliveries for the given account."
+      parameters:
+        - name: account_number
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: "Delivery schedule returned"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  account_number: { type: string }
+                  preferred_delivery_window: { type: string }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Order" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/modify_delivery_window:
+    post:
+      operationId: "modify_delivery_window"
+      tags: ["Delivery_Scheduling"]
+      summary: "Modify delivery window for a date"
+      description: "Modify the delivery window and special instructions for a specified delivery date on an account."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_number, delivery_date, new_window]
+              properties:
+                account_number: { type: string }
+                delivery_date: { type: string, format: date }
+                new_window: { type: string, description: "New delivery window (e.g., 0500-0700)" }
+                special_instructions: { type: string }
+      responses:
+        "200":
+          description: "Delivery window modified"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      account_number: { type: string }
+                      delivery_date: { type: string, format: date }
+                      new_window: { type: string }
+                      special_instructions: { type: string }
+                      confirmation: { type: string }
+                      updated_at: { type: string, format: date-time }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/request_rush_order:
+    post:
+      operationId: "request_rush_order"
+      tags: ["Delivery_Scheduling"]
+      summary: "Request a rush order"
+      description: "Request a rush order for delivery outside the normal schedule. Returns the rush fee and whether manager approval is required."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_number, items, desired_delivery]
+              properties:
+                account_number: { type: string }
+                items:
+                  type: array
+                  items: { $ref: "#/components/schemas/OrderItemInput" }
+                desired_delivery: { type: string, description: "Desired delivery date/time" }
+      responses:
+        "200":
+          description: "Rush order request accepted"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      account_number: { type: string }
+                      desired_delivery: { type: string }
+                      subtotal: { type: number, format: float }
+                      rush_fee: { type: number, format: float }
+                      total: { type: number, format: float }
+                      approval_required: { type: boolean }
+                      request_id: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # =============================================================
+  # System
+  # =============================================================
+  /api/transfer_to_queue:
+    post:
+      operationId: "transfer_to_queue"
+      tags: ["System"]
+      summary: "Transfer the caller to a named queue"
+      description: "Warm-transfer the caller to one of the named support queues, attaching reason and context. Returns the transfer confirmation and estimated wait time."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [queue_name, reason]
+              properties:
+                queue_name:
+                  type: string
+                  enum: ["Customer_Support_Queue", "Claims_Queue", "Billing_Queue", "Sales_Queue"]
+                reason: { type: string }
+                context: { type: string }
+      responses:
+        "200":
+          description: "Transfer confirmed"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: ["success"] }
+                  data:
+                    type: object
+                    properties:
+                      transfer_confirmation: { type: string }
+                      queue_name: { type: string }
+                      queue_description: { type: string }
+                      estimated_wait_minutes: { type: integer }
+                      reason: { type: string }
+                      context_attached: { type: boolean }
+                      transferred_at: { type: string, format: date-time }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }

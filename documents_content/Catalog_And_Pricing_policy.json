@@ -1,0 +1,43 @@
+{
+  "type": "policy",
+  "title": "Thalassa Seafoods — Catalog_And_Pricing Policy",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "1. Policy Statement",
+      "content": "1.1 Thalassa Seafoods commits to providing accurate, current, and fairly priced catalog information to all authenticated wholesale buyers.\n1.2 This policy governs the disclosure of SKU availability, wholesale pricing, sustainability certifications, and product origin."
+    },
+    {
+      "heading": "2. Scope & Applicability",
+      "content": "2.1 This policy applies to all pre-order and exploratory conversations in which pricing, availability, or origin information is requested.\n2.2 It applies equally to phone agents, buyer portal displays, and Sales representatives.\n2.3 Wholesale pricing may be disclosed only to authenticated, active accounts."
+    },
+    {
+      "heading": "3. Definitions",
+      "content": "3.1 \"Daily Catalog\" — the set of SKUs, grades, prices per kg, and availabilities refreshed at 3:00 PM ET each business day.\n3.2 \"Market Price\" — spot wholesale price for species with high volatility (yellowfin tuna, premium scallops); locked at order placement.\n3.3 \"Substitution\" — an agent-proposed alternative SKU when the requested species is unavailable."
+    },
+    {
+      "heading": "4. Business Rules & Procedures",
+      "content": "4.1 Prices per kg are quoted from the current day's catalog and are valid through 3:00 PM ET of the same day.\n4.2 Market-priced species are quoted at the current spot price with the advisory that price locks at order placement.\n4.3 When a requested species is unavailable, agents must proactively offer at least one and up to three substitutes.\n4.4 Substitution suggestions must consider culinary fit, price similarity, and buyer history.\n4.5 Wholesale pricing must not be disclosed to callers who cannot provide a valid account number.\n4.6 Sustainability certifications disclosed to buyers must be current on the active lot."
+    },
+    {
+      "heading": "5. Compliance Requirements",
+      "content": "5.1 MSC and ASC certifications are verified per lot and recorded in the product traceability system.\n5.2 Origin claims on the catalog must match the chain-of-custody records retained for 2 years.\n5.3 Pricing changes mid-day (due to catch revisions) are communicated to all active accounts via email within 30 minutes.\n5.4 Agents must not quote pricing for orders over $10,000 without Sales validation to ensure volume eligibility is addressed."
+    },
+    {
+      "heading": "6. Grace Periods & Exceptions",
+      "content": "6.1 A 30-minute grace period applies after the 3:00 PM ET catalog cutoff during which the prior day's catalog may be referenced for informational purposes only.\n6.2 Holiday eves (Easter, July 3, Christmas Eve, etc.) shift the catalog refresh 2 hours earlier (1:00 PM ET).\n6.3 Weather-impacted days may delay the catalog refresh by up to 2 hours; buyers are notified via email."
+    },
+    {
+      "heading": "7. Approval Thresholds",
+      "content": "7.1 Standard quotes under $10,000: agent may quote without approval.\n7.2 Volume quotes over $10,000: Sales quote required.\n7.3 Custom pricing (off-catalog) or long-term contract pricing: Sales leadership approval.\n7.4 Event pricing (weddings, conferences, cruise provisioning): Sales quote required."
+    },
+    {
+      "heading": "8. Data Privacy & Handling",
+      "content": "8.1 Wholesale pricing is treated as commercially confidential and is not disclosed to non-account callers.\n8.2 Catalog emails and SMS are sent only to opted-in contacts on active accounts.\n8.3 Competitor-specific pricing and purchasing patterns must not be shared with any buyer."
+    },
+    {
+      "heading": "9. Regulatory References",
+      "content": "9.1 MSC Chain of Custody Standard v2.3\n9.2 ASC Chain of Custody Standard\n9.3 Country of Origin Labeling (COOL) 7 CFR Part 60\n9.4 FDA Seafood Labeling Guidance"
+    }
+  ]
+}

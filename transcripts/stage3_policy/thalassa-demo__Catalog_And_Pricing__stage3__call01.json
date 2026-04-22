@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] What's available in branzino today, and pricing?\n[Agent] Business account number, please?\n[Caller] AC67543.\n[Agent] Thank you. Running get_daily_catalog. Branzino Grade A is available at twenty-eight dollars per kilo, two hundred ten kilos in stock from Italian farms, ASC certified. Would you like sustainability documentation?\n[Caller] Yes, email them to the address on file.\n[Agent] Running get_product_certifications. ASC farm of origin documentation will be emailed to priya@coastalseafood.example. Per our traceability policy documents arrive within twenty-four hours. Anything else?\n[Caller] No, thanks.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: thalassa-demo
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: output/thalassa-demo
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    envVars: []

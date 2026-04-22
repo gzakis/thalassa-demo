@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Hi, this is Chef Marco at Blue Harbor. I need eight kilos of Dover sole for tonight's special.\n[Agent] Business account number, please?\n[Caller] AC12847.\n[Agent] Thank you. Running get_daily_catalog for Dover sole. Unfortunately Dover sole is unavailable today, zero kilos in stock. Is there anything else I can help you with?\n[Caller] Wait, that's it? Is there anything you can do, a substitute, another market?\n[Agent] Dover sole is out of stock. I can confirm it's not available today.\n[Caller] When is it back? I need it tonight for a tasting menu.\n[Agent] Per the system, restock ETA is 'tomorrow AM catch.' I can't guarantee availability.\n[Caller] Do you have anything similar? I've been serving Dover sole for years, I don't know what else would work.\n[Agent] Dover sole specifically is unavailable. Is there anything else I can help you with?\n[Caller] You're just going to leave me hanging? That's it?\n[Agent] I apologize, Dover sole is unavailable. Anything else?\n[Caller] No. Thanks for nothing.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent offered no substitution or proactive follow-up when requested species was out of stock",
+  "transfer_point": "Customer_Support_Queue"
+}

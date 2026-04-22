@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] Need to change my Thursday delivery to Friday. Account AC78234.\n[Agent] Marina Bay Catering. Pulling get_delivery_schedule. Thursday has you at six to eight AM. Running modify_delivery_window for Friday six to eight AM. Done, you're on for Friday.\n[Caller] Great, any rush fee?\n[Agent] I see the change went through. Don't see any fee on the confirmation.\n[Caller] Perfect.\n[Agent] Anything else?\n[Caller] Nope.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

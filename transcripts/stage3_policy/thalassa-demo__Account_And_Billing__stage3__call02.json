@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Invoice status for INV20268227 and payment history.\n[Agent] Business account number, please?\n[Caller] AC56743.\n[Agent] Account PIN?\n[Caller] 3376.\n[Agent] And EIN last four?\n[Caller] 4471.\n[Agent] Identity verified. Chefs Kitchen Group. Running get_invoice_status and get_payment_history. INV20268227 is open, twelve thousand four hundred eighty dollars, due April thirtieth. Last three payments total thirty-eight thousand dollars across March. Current credit status is flagged At Credit Limit, sixty-five thousand of sixty-five thousand. Per our credit-hold policy no new orders can post until balance is paid down.\n[Caller] Understood. Just informational today.\n[Agent] Thank you. Anything else?\n[Caller] No.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

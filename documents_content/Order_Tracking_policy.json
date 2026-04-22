@@ -1,0 +1,43 @@
+{
+  "type": "policy",
+  "title": "Thalassa Seafoods — Order_Tracking Policy",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "1. Policy Statement",
+      "content": "1.1 Thalassa Seafoods is committed to providing transparent, real-time visibility into the status, routing, and cold-chain conditions of every wholesale delivery.\n1.2 This policy governs how order status, driver location, estimated arrival times, and temperature logs are disclosed to authenticated buyers."
+    },
+    {
+      "heading": "2. Scope & Applicability",
+      "content": "2.1 This policy applies to all orders from placement through 7 days post-delivery.\n2.2 It applies to phone agents, self-serve portals, and any third-party tracking integrations.\n2.3 Orders older than 7 days are archived; lookups require Claims_Queue involvement."
+    },
+    {
+      "heading": "3. Definitions",
+      "content": "3.1 \"ETA\" — Estimated Time of Arrival, expressed as minutes-to-arrival from current driver GPS position.\n3.2 \"Temperature Excursion\" — any 30-minute-or-longer period during which cold-chain temperature exceeds 4°C.\n3.3 \"Mid-Service Emergency\" — any buyer call expressing time-sensitive need tied to active or imminent food service.\n3.4 \"Quality Flag\" — a system-set indicator on an order (e.g., TEMPERATURE_EXCURSION, OFF_ROUTE) that halts normal dispatch."
+    },
+    {
+      "heading": "4. Business Rules & Procedures",
+      "content": "4.1 All tracking inquiries require authentication by account number plus order number, or by alternative auth (business name + ZIP + approved contact).\n4.2 Precise ETAs must be given in minutes (e.g., \"18 minutes\"). Generic responses (\"as soon as possible\") are non-compliant.\n4.3 Any order flagged with a temperature excursion must not be delivered without buyer explicit acceptance of the risk; default action is replacement.\n4.4 Temperature logs are available on request via get_temperature_log and retained for 180 days.\n4.5 For delays of 30+ minutes, a 5% order credit must be proactively offered to the buyer.\n4.6 Drivers may not take direct calls from buyers; all routing communication must go through dispatch."
+    },
+    {
+      "heading": "5. Compliance Requirements",
+      "content": "5.1 Cold-chain records (15-minute temperature intervals) are retained per HACCP for 180 days.\n5.2 GPS tracking data is retained for 90 days, aligned with route audit cycles.\n5.3 No driver personally identifiable information beyond first name may be disclosed to the buyer.\n5.4 Any temperature excursion automatically triggers a QA review within 24 hours and a buyer notification prior to delivery."
+    },
+    {
+      "heading": "6. Grace Periods & Exceptions",
+      "content": "6.1 Weather-caused delays of any magnitude do not trigger automatic credit, but the buyer must be proactively notified within 15 minutes of the delay being known.\n6.2 Traffic-caused delays of 15-30 minutes do not trigger automatic credit but require proactive ETA communication.\n6.3 Delays of 30+ minutes trigger automatic 5% credit offer.\n6.4 Delays caused by missing receiving contact at the buyer's dock do not trigger credit and may result in a $95 reattempt fee per FAQ."
+    },
+    {
+      "heading": "7. Approval Thresholds",
+      "content": "7.1 Delay credits up to 5% of order value: agent may issue without approval.\n7.2 Delay credits 5-10%: agent may issue for mid-service emergencies without approval.\n7.3 Delay credits over 10%: supervisor approval required.\n7.4 Replacement dispatch from a nearby active route: agent may authorize for time-sensitive deliveries without approval if the replacement value is under $2,500.\n7.5 Replacement dispatch over $2,500: Operations approval required."
+    },
+    {
+      "heading": "8. Data Privacy & Handling",
+      "content": "8.1 Driver full names, phone numbers, home addresses, and personal details must never be disclosed to buyers.\n8.2 GPS location data is buyer-facing only as a minutes-to-arrival figure; raw coordinates or map links are not shared.\n8.3 Temperature logs shared with buyers show only the 15-minute averages and any excursion periods.\n8.4 Call recordings involving tracking disclosures are retained per standard call-recording policy (7 years)."
+    },
+    {
+      "heading": "9. Regulatory References",
+      "content": "9.1 HACCP (21 CFR 123) — cold-chain record keeping\n9.2 FDA FSMA Sec. 204 — traceability record requirements\n9.3 DOT Regulations 49 CFR Part 395 — driver hours of service\n9.4 State Department of Agriculture — refrigerated transport licensing"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thalassa Seafoods, how can I help?\n[Caller] What's the story on Dover sole? Account AC78234.\n[Agent] Marina Bay Catering. Dover sole Grade A, forty-two per kilo... availability shows zero kilos today. Origin is North Sea, MSC certified.\n[Caller] When is it back? I need eight kilos for Friday.\n[Agent] The system has a restock ETA of 'tomorrow AM catch' but I don't know what the actual allocation policy is, whether I can reserve stock, or what the lead time commitment really is.\n[Caller] Any substitutes you'd recommend? Like lemon sole or petrale?\n[Agent] I can see lemon sole and petrale sole both available, yes. I don't know if they're considered culinary substitutes though, I don't have guidance on substitutions.\n[Caller] You don't know if lemon sole substitutes for Dover sole?\n[Agent] I don't have that information. I'd recommend talking to a sales rep.\n[Caller] Alright, transfer me.\n[Agent] Transferring to Sales.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent lacks product substitution knowledge and stock-reservation policy",
+  "transfer_point": "Sales_Queue"
+}

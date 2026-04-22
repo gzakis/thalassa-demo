@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] I need to check my in-transit delivery.\n[Agent] Business account number, please?\n[Caller] AC38901.\n[Agent] And the order number?\n[Caller] ORD202600042873.\n[Agent] Running get_order_status. Palmera Resort Kitchens, order shows Delivered at zero-five-twelve this morning. Driver Raj Chatterjee. Temperature log average three point eight degrees Celsius, which is outside our zero to two Celsius cold chain specification. The order has been flagged TEMPERATURE_EXCURSION. Per our cold chain protocol, if product quality is compromised please file a claim within our twenty-four-hour claims window.\n[Caller] That's helpful to know, I'll inspect.\n[Agent] Thank you. Please reference the twenty-four-hour window if you need to file. Anything else?\n[Caller] No.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

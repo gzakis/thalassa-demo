@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa Seafoods. How can I help?\n[Caller] Hi, tracking order ORD202600042872, account AC44521.\n[Agent] Okay, The Golden Olive Hotel, order ORD202600042872 shows delivered at four forty-one AM. Signed off on. Driver Anya Kowalski, truck TRK23. Temperature average one point two Celsius.\n[Caller] Anything unusual on the temp log?\n[Agent] No, all fifteen-minute readings between zero point nine and one point four Celsius. Clean log.\n[Caller] And the total?\n[Agent] Sixteen hundred sixty dollars. Forty kilos Atlantic salmon Grade A and fifteen kilos scallops.\n[Caller] Perfect. Thanks.\n[Agent] Sure, bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

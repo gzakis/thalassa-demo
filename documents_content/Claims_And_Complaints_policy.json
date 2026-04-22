@@ -1,0 +1,43 @@
+{
+  "type": "policy",
+  "title": "Thalassa Seafoods — Claims_And_Complaints Policy",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "1. Policy Statement",
+      "content": "1.1 Thalassa Seafoods is committed to rapid, fair, and documented resolution of all delivery-related claims, while protecting our cold-chain integrity and ensuring food-safety compliance.\n1.2 This policy governs the intake, classification, processing, and resolution of all buyer claims for spoiled, wrong, short, damaged, or temperature-compromised product."
+    },
+    {
+      "heading": "2. Scope & Applicability",
+      "content": "2.1 This policy applies to all claims filed within 24 hours of delivery.\n2.2 Claims filed outside the 24-hour window are subject to case-by-case review and may not receive credit.\n2.3 Mid-service emergencies and documented temperature excursions are handled as exceptions regardless of filing window."
+    },
+    {
+      "heading": "3. Definitions",
+      "content": "3.1 \"Claim\" — a formal report of a delivery issue, captured through file_claim.\n3.2 \"Credit Note\" — a negative-balance entry on the buyer's account applied to offset invoice charges.\n3.3 \"Mid-Service Emergency\" — a claim raised while the buyer is actively preparing or serving food and requires immediate replacement.\n3.4 \"On-the-Spot Credit\" — agent-authorized credit issued on-call for mid-service emergencies without waiting for Claims review.\n3.5 \"Temperature Excursion\" — a period of 30+ minutes where transport temperature exceeded 4°C."
+    },
+    {
+      "heading": "4. Business Rules & Procedures",
+      "content": "4.1 Standard claims window: 24 hours from delivery.\n4.2 Claims must include the order number, issue type, affected product and quantity, and photographic evidence.\n4.3 Claims credits are issued within 24 hours of approval and applied against the next invoice.\n4.4 Mid-service emergency claims receive on-the-spot credit and replacement dispatch immediately, per the Cold Chain Incident Protocol (March 15, 2026 revision).\n4.5 Temperature excursions detected by Thalassa before delivery trigger proactive outreach and automatic replacement authorization.\n4.6 A buyer may receive up to two on-the-spot emergency credits per rolling 90-day period without QA pre-review. Additional emergencies are routed through Claims."
+    },
+    {
+      "heading": "5. Compliance Requirements",
+      "content": "5.1 All claims involving potential food-safety incidents (illness, contamination) are reported to QA leadership within 1 hour and to regulatory authorities as required by FDA FSMA.\n5.2 Photographic and lot-traceability evidence is retained for 2 years.\n5.3 Claim records are retained for 7 years.\n5.4 Credits issued under the on-the-spot authority must be reviewed by a Claims supervisor within 48 hours of issuance."
+    },
+    {
+      "heading": "6. Grace Periods & Exceptions",
+      "content": "6.1 The 24-hour window is strictly enforced except for: (a) mid-service emergencies, (b) documented temperature excursions, (c) discovered contamination on subsequent days where health risk exists.\n6.2 Accounts with 12+ months of clean history and fewer than 2 claims per 90 days may receive good-faith claim processing without complete photographic evidence.\n6.3 Credit issuance is not appealable once approved; reversal requires supervisor approval after direct customer discussion."
+    },
+    {
+      "heading": "7. Approval Thresholds",
+      "content": "7.1 On-the-spot emergency credits up to $2,500: agent may issue without approval.\n7.2 On-the-spot emergency credits $2,500 to $5,000: supervisor verbal confirmation required within 24 hours (credit may still issue immediately).\n7.3 Credits over $5,000: supervisor approval required prior to credit issuance unless mid-service emergency; post-emergency review mandatory.\n7.4 Full order refunds over $10,000: department manager approval.\n7.5 Claim reversal (after credit issued): supervisor approval required; customer contact required before reversal."
+    },
+    {
+      "heading": "8. Data Privacy & Handling",
+      "content": "8.1 Photographic evidence is stored in a secure claims repository; access is limited to Claims, QA, and supervisors.\n8.2 Customer-provided business data in claims (menus, event details) is treated as confidential.\n8.3 Claim records are included in customer audit exports only upon the customer's written request."
+    },
+    {
+      "heading": "9. Regulatory References",
+      "content": "9.1 FDA FSMA 21 CFR 117 — Food Safety Preventive Controls\n9.2 HACCP (21 CFR 123) — Corrective Actions\n9.3 State Department of Health — food-borne illness reporting requirements\n9.4 Thalassa Cold Chain Incident Protocol — March 15, 2026 revision"
+    }
+  ]
+}

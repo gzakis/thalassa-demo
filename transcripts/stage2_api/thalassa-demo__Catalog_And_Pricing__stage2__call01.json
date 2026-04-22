@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa Seafoods, how can I help?\n[Caller] What's today's price on Mediterranean sea bass Grade A and how much do you have?\n[Agent] What's your account number?\n[Caller] AC33189.\n[Agent] Portside Fish Market. Okay, pulling get_daily_catalog. Mediterranean sea bass Grade A, twenty-four fifty per kilo, one hundred eighty kilos available from Greek waters, MSC certified.\n[Caller] And gilthead bream?\n[Agent] Gilthead bream Grade A, twenty-two dollars per kilo, two hundred seventy-five kilos available, ASC certified.\n[Caller] Great.\n[Agent] Anything else?\n[Caller] No thanks.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

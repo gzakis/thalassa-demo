@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, what are your standard delivery windows?\n[Agent] Our standard delivery windows run between two AM and nine AM local time. Most restaurant accounts choose a ninety-minute window within that range, like five to six-thirty AM, based on when your kitchen receives product.\n[Caller] And what's your cold chain like? I want to be sure the fish stays cold.\n[Agent] Great question. Our trucks maintain zero to two degrees Celsius end to end, and the temperature is logged every fifteen minutes during transit. If there's any excursion, our ops team is alerted immediately.\n[Caller] Perfect. What about the driver, do they call ahead?\n[Agent] Yes. Drivers call or text the receiving contact approximately fifteen minutes out so your kitchen is ready at the dock.\n[Caller] That's what I needed. Thank you.\n[Agent] You're welcome. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

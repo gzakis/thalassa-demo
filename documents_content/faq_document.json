@@ -1,0 +1,167 @@
+{
+  "type": "faq",
+  "title": "Thalassa Seafoods — Frequently Asked Questions",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Minimum_Order_Requirements",
+      "items": [
+        {"q": "What is the minimum order amount for wholesale delivery?", "a": "The minimum wholesale order is $200 per delivery stop. Orders below this threshold cannot be routed on our refrigerated trucks due to the per-stop cost of cold-chain handling. For multi-location accounts, each stop must meet the $200 minimum independently."},
+        {"q": "Is there a minimum order weight per species?", "a": "Yes. Grade A species ship in 10 kg case weights minimum. Mediterranean Mussels and shellfish ship in 5 kg minimum. Sashimi-grade Yellowfin Tuna is cut to order with a 3 kg minimum."},
+        {"q": "What happens if my order falls below the minimum?", "a": "Our system will prompt you to add items to reach $200, or offer a combined delivery on the next scheduled run to your ZIP. A small-order surcharge of $35 may apply if the customer insists on sub-minimum delivery and it is approved by a supervisor."}
+      ]
+    },
+    {
+      "heading": "Catalog_Access_Methods",
+      "items": [
+        {"q": "How do I see what's available today?", "a": "The daily catalog refreshes at 3:00 PM ET after the afternoon dock report. Access it through your Thalassa Buyer Portal, by calling your rep, or by requesting a catalog text/email via the phone agent."},
+        {"q": "Can I get the catalog automatically each day?", "a": "Yes. Active accounts can subscribe to the Daily Catch email or SMS. Opt in through your account profile or by asking the agent. Delivery times are 3:15 PM ET for email and 3:30 PM ET for SMS."},
+        {"q": "Why does the catalog change throughout the day?", "a": "Availability reflects live dock intake and reservations. Once a species reaches allocated limits it is flagged out-of-stock until the next catch. See Seasonal_Availability for longer-range planning."}
+      ]
+    },
+    {
+      "heading": "Seasonal_Availability",
+      "items": [
+        {"q": "Which species are peak in April?", "a": "April peak species include Mediterranean Sea Bass, Branzino, Gilthead Bream, Atlantic Salmon, and Mediterranean Mussels. Dover Sole enters peak mid-April through June. Red Mullet and Octopus are strong year-round from Mediterranean sources."},
+        {"q": "When is Dover Sole typically available?", "a": "Dover Sole is landed from North Sea boats and peaks April through September. Daily availability depends on weather; when out, Lemon Sole and Petrale Sole are closest substitutes."},
+        {"q": "Do you have off-season alternatives?", "a": "Yes. For each species we maintain a substitution list (e.g., Lemon Sole or Petrale Sole for Dover Sole; Branzino for Mediterranean Sea Bass) and offer IQF options to bridge gaps."}
+      ]
+    },
+    {
+      "heading": "Specialty_Requests",
+      "items": [
+        {"q": "Can I request a custom cut?", "a": "Yes. Custom cuts (portion-controlled fillets, center-cut loins, skin-on or skin-off) are available with 24 hours notice. A $0.50-$1.25 per kg cutting fee applies depending on species and complexity."},
+        {"q": "Do you handle kosher or halal requests?", "a": "Certified kosher and halal handling is available from our Boston and Miami facilities only. Advance notice of 48 hours is required and an additional $1.00 per kg certification fee applies."},
+        {"q": "Can I reserve a species ahead of a catch?", "a": "Yes. Priority reservations can be placed up to 72 hours in advance for any confirmed-catch species. Reservations are honored on a first-requested basis and require a deposit of 25% of estimated order value."}
+      ]
+    },
+    {
+      "heading": "Emergency_Orders",
+      "items": [
+        {"q": "Can I place an order after the 3:00 PM cutoff?", "a": "Standard cutoff is 3:00 PM ET for next-day delivery. Rush orders after cutoff are accepted subject to truck capacity and a $75 rush fee. Rush orders require supervisor approval and cannot guarantee full species selection."},
+        {"q": "What about same-day emergency replacements?", "a": "If product arrives spoiled or short, we dispatch emergency replacements from the nearest active route. See Spoilage_Protocol and Claims_Process_And_Window for details."},
+        {"q": "How do I escalate a service-critical order?", "a": "Tell the agent it is a mid-service emergency. Cold_Chain_Incident_Protocol authorizes immediate on-the-spot credit and emergency replacement dispatch without waiting for Claims review."}
+      ]
+    },
+    {
+      "heading": "Delivery_Areas_And_Schedules",
+      "items": [
+        {"q": "What metros do you serve?", "a": "Thalassa delivers daily to Boston, New York, Philadelphia, Miami, Fort Lauderdale, Key West, Chicago, San Francisco, San Diego, Seattle, Portland ME, and Austin. Regional expansions are announced quarterly."},
+        {"q": "What are your delivery windows?", "a": "All standard deliveries occur between 4:00 AM and 7:00 AM local time. Narrower 2-hour windows can be requested per account (e.g., 0500-0700). Cruise line and port deliveries may run as early as 2:00 AM."},
+        {"q": "Do you deliver on weekends?", "a": "Saturday deliveries are available in all metros. Sunday deliveries are available only in Miami, Key West, Fort Lauderdale, and Fort Lauderdale port operations. Confirm your ZIP with Delivery_Scheduling."}
+      ]
+    },
+    {
+      "heading": "Holiday_Schedule",
+      "items": [
+        {"q": "Which holidays do you not deliver?", "a": "Thalassa does not deliver on Thanksgiving Day, Christmas Day, and New Year's Day. All other US federal holidays operate on a normal schedule, with cutoff moved 2 hours earlier."},
+        {"q": "How do holiday volumes affect ordering?", "a": "For Easter, Mother's Day, Fourth of July, and Christmas Eve, order cutoff moves forward by 24 hours (i.e., 3:00 PM two days prior). High-demand species require reservations at least 5 days in advance."},
+        {"q": "Will I be notified of holiday changes?", "a": "Yes. Holiday bulletins are emailed 14 days before each impacted date and posted in the Buyer Portal. See Seasonal_Availability_Bulletin for current-month notes."}
+      ]
+    },
+    {
+      "heading": "Driver_Contact_Protocol",
+      "items": [
+        {"q": "Can I call the driver directly?", "a": "No. For security and cold-chain accountability, drivers do not take direct customer calls. Route real-time questions to the phone agent, who has live GPS and can relay or dispatch."},
+        {"q": "How do I confirm the driver has arrived?", "a": "Delivery confirmations are auto-sent via SMS and email when the driver scans the manifest at your dock. If you need to reach a driver urgently, the agent can text them via dispatch."},
+        {"q": "What if no one is at the receiving dock?", "a": "Drivers will attempt call-back twice, then leave product in the designated insulated drop box if one is registered. If no drop box exists, the load is returned and a reattempt fee of $95 applies."}
+      ]
+    },
+    {
+      "heading": "Cold_Chain_Protocol",
+      "items": [
+        {"q": "What temperature is maintained in transit?", "a": "All Thalassa refrigerated trucks maintain product between 0°C and 2°C. Temperature is logged every 15 minutes via onboard sensors and available on request with any order number."},
+        {"q": "What counts as a cold-chain excursion?", "a": "A temperature excursion is any period of 30 minutes or longer above 4°C. Any excursion auto-flags the order and triggers a quality review. Affected product is not delivered."},
+        {"q": "Can I see the temperature log for my delivery?", "a": "Yes. The agent can pull the temperature log via get_temperature_log using your order number. Logs are retained for 180 days for HACCP compliance."}
+      ]
+    },
+    {
+      "heading": "Multi_Location_Accounts",
+      "items": [
+        {"q": "Can one account cover multiple restaurants?", "a": "Yes. Multi-location accounts (e.g., restaurant groups) share one account number, one credit limit, and one billing cycle, with per-location delivery addresses mapped under the account."},
+        {"q": "How are deliveries split across locations?", "a": "Each location has its own delivery window and receiving contact. Orders are placed per location through the same buyer portal login or via the phone agent, who will confirm the destination during order entry."},
+        {"q": "How is credit managed at the group level?", "a": "Credit limits are shared across all locations. When the group reaches its credit limit, new orders pause until a payment posts. See Payment_Terms_And_Credit."}
+      ]
+    },
+    {
+      "heading": "Product_Freshness_Standards",
+      "items": [
+        {"q": "How fresh is a Grade A fish from Thalassa?", "a": "Grade A fish is day-boat catch, processed within 6 hours of landing, and delivered within 24 hours. Firm flesh, bright eyes, red gills, and zero off-odor are required for the grade."},
+        {"q": "What is the difference between Grade A, B, and C?", "a": "Grade A is day-boat, premium restaurant quality. Grade B is commercial fresh, still within spec but not pristine. Grade C is economy grade, suitable for processing and institutional menus."},
+        {"q": "How long does fresh product keep after delivery?", "a": "Under proper cold-chain storage (0-2°C), whole Grade A fish holds 3-4 days; fillets 2-3 days; mussels 2 days live; scallops 3 days. IQF products are date-coded on the case."}
+      ]
+    },
+    {
+      "heading": "Sustainability_And_Sourcing",
+      "items": [
+        {"q": "Are your products sustainably sourced?", "a": "Yes. All wild-capture species carry MSC certification and all farmed species carry ASC certification. Sustainability certificates for any SKU are available via get_product_certifications."},
+        {"q": "Can I get documentation for my menu?", "a": "Yes. On request we provide MSC/ASC certificates, origin statements, and chain-of-custody documentation suitable for menu claims and marketing."},
+        {"q": "Where is each species sourced from?", "a": "Origins are published per SKU — e.g., Mediterranean Sea Bass from Greek waters, Atlantic Salmon from Scottish Highlands farms (ASC), Turbot from Basque coast, Scallops from Nantucket."}
+      ]
+    },
+    {
+      "heading": "HACCP_Documentation",
+      "items": [
+        {"q": "Do you follow HACCP?", "a": "Yes, Thalassa operates an end-to-end HACCP program covering receipt, processing, storage, and transport. All facilities are audited semi-annually."},
+        {"q": "Can I get a copy of your HACCP plan?", "a": "A summary version of the HACCP plan is available on request to any active account. Full plans are shared under NDA for auditors and large institutional buyers."},
+        {"q": "What HACCP records do you retain?", "a": "Receiving temperatures, processing room temperatures, cold-chain transport logs, and delivery temperatures are retained for 180 days. Lot traceability records are retained for 2 years."}
+      ]
+    },
+    {
+      "heading": "Traceability_Records",
+      "items": [
+        {"q": "Can I trace a specific fish back to its source?", "a": "Yes. Each case is lot-coded and tied to a harvest date, vessel or farm, and dock of intake. Lot details are available via get_product_certifications or by calling your rep."},
+        {"q": "What information is on the case label?", "a": "Species, grade, lot number, harvest date, processing date, origin, sustainability certification, and Thalassa SKU. Temperature labels are affixed at loading."},
+        {"q": "How long are traceability records kept?", "a": "Lot records are retained for 2 years to meet FDA and customer audit needs."}
+      ]
+    },
+    {
+      "heading": "Spoilage_Protocol",
+      "items": [
+        {"q": "What do I do if product arrives spoiled?", "a": "Do not cook or serve. Photograph the product on the delivery pallet, note the order number and SKU, and call immediately. See Claims_Process_And_Window for the 24-hour window."},
+        {"q": "Will I get a same-day replacement?", "a": "When stock and routing allow, we dispatch an emergency replacement from the nearest active route. For mid-service emergencies the agent is authorized to issue an on-the-spot credit without waiting for Claims."},
+        {"q": "Who decides if product is spoiled?", "a": "Thalassa accepts the buyer's on-site assessment as the initial basis for credit, supported by photo evidence. A QA review follows within 48 hours; if findings differ, we contact you before adjusting the credit."}
+      ]
+    },
+    {
+      "heading": "Payment_Terms_And_Credit",
+      "items": [
+        {"q": "What are your standard payment terms?", "a": "Standard terms are Net 14 for active accounts in good standing. Net 30 is available after 12 months of clean payment history and a credit review. Cash and prepay accounts are also supported."},
+        {"q": "How is my credit limit set?", "a": "Credit limits are based on business type, order volume, and payment history. Limits are reviewed every 12 months. VIP accounts with 12+ months of clean history qualify for courtesy extensions up to 48 hours."},
+        {"q": "What happens if I reach my credit limit?", "a": "New orders pause once the limit is reached. A payment or courtesy credit extension can re-enable ordering. Contact Billing for a review if volume has grown."}
+      ]
+    },
+    {
+      "heading": "Invoice_And_Billing_Cycle",
+      "items": [
+        {"q": "How often are invoices issued?", "a": "Invoices are issued at the time of delivery for transactional accounts and consolidated weekly (Friday) for high-volume accounts. Monthly statements are available on request."},
+        {"q": "How do I dispute an invoice?", "a": "Call Billing within 30 days of invoice date. Provide the invoice number, order number, and dispute reason. Disputes over $500 require supervisor approval and are resolved within 5 business days."},
+        {"q": "What are your invoice numbers like?", "a": "Invoices use the format INV + 8 digits, e.g., INV20268201. Include the full invoice number when referencing payment or disputes."}
+      ]
+    },
+    {
+      "heading": "Account_Setup_For_New_Businesses",
+      "items": [
+        {"q": "How do I open a new account?", "a": "Submit a W-9, EIN, resale certificate (if retail), and two trade references to Sales. Accounts are typically approved within 3 business days. See New_Customer_Welcome_Kit."},
+        {"q": "What's required to start ordering?", "a": "An approved account, a signed cold-chain receiving acknowledgement, a designated primary contact, and at least one approved ordering contact. PIN is set at activation."},
+        {"q": "Can I start as cash-only and upgrade to credit?", "a": "Yes. Cash/prepay accounts can apply for credit terms after 90 days of trading with Thalassa. See Cash_vs_Credit_Accounts."}
+      ]
+    },
+    {
+      "heading": "Cash_vs_Credit_Accounts",
+      "items": [
+        {"q": "What's the difference between cash and credit accounts?", "a": "Cash accounts pay at the time of order via ACH or card; credit accounts operate on Net terms with a credit limit. Cash accounts have no approval threshold but cannot place orders above available authorization."},
+        {"q": "Are there fees for either type?", "a": "No fees for ACH on cash accounts. Credit card payments above $500 incur a 2.5% processing fee. Credit accounts have no per-transaction fee."},
+        {"q": "Can I switch types?", "a": "Yes. Contact Billing to apply. Switching from credit to cash is immediate; switching from cash to credit requires the 90-day trading history and a credit review."}
+      ]
+    },
+    {
+      "heading": "Claims_Process_And_Window",
+      "items": [
+        {"q": "How long do I have to file a claim?", "a": "Claims must be filed within 24 hours of delivery. After 24 hours, claims are reviewed case-by-case and may not be eligible for credit. Mid-service emergency claims are handled immediately regardless of filing time."},
+        {"q": "What evidence is needed?", "a": "Order number, photo of the affected product, description of the issue (spoilage, wrong item, short, damaged), and affected quantity. Photos should show packaging, product, and ideally the temperature label."},
+        {"q": "How are credits issued?", "a": "Credits are issued to the account within 24 hours of claim approval and applied against the next invoice. For mid-service emergencies, an on-the-spot credit may be issued by the agent before formal claims review."}
+      ]
+    }
+  ]
+}

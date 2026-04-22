@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help?\n[Caller] Hi, Antoine at Palmera. Need to shift next Tuesday's delivery to Monday, I've got a special chef's dinner I forgot about.\n[Agent] Chef Antoine, no worries. AC38901, PIN 4462?\n[Caller] Yes.\n[Agent] Verified. Tuesday is your standing slot, and Monday I can accommodate, we run a Key West route Monday mornings for the resort cluster. Same zero-four-hundred to zero-six-hundred window, receiving dock. Anything different you want on the order?\n[Caller] Same as Tuesday's plan, but add ten kilos of turbot Grade A.\n[Agent] Great, turbot Grade A is in stock, and frankly it's beautiful this week. Adding ten kilos. Confirming: Monday zero-four-hundred to zero-six-hundred, full Tuesday menu plus ten kilos turbot, receiving dock. Ready to lock?\n[Caller] Yes.\n[Agent] Locked. I also moved your Tuesday slot to a skip so you don't double-deliver. Order ORD202600042941. Any other adjustments, Chef?\n[Caller] Nope, thanks.\n[Agent] Enjoy the chef's dinner.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

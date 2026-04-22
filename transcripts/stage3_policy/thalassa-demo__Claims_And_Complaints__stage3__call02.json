@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Short delivery. Missing three kilos of mussels from today.\n[Agent] Business account number, please?\n[Caller] AC12847.\n[Agent] Account PIN?\n[Caller] 4821.\n[Agent] Identity verified. And the order number?\n[Caller] ORD202600042871.\n[Agent] Thank you. Delivery in-window per our twenty-four-hour claims window. Running file_claim for three kilos of Mediterranean mussels short at nine fifty per kilo, credit of twenty-eight dollars fifty cents. Claim ID CLM2026011. Please upload photo evidence of the receiving count to the portal to finalize. Credit posts within forty-eight hours. Anything else?\n[Caller] No, thanks.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

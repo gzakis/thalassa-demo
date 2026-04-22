@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa Seafoods, how can I help?\n[Caller] I need to place an order. Account AC90012.\n[Agent] Azure Cruise Lines, got it. What do you need?\n[Caller] Two hundred kilos of IQF yellowfin tuna sashimi grade and a hundred kilos of Atlantic salmon Grade A for sailing provisioning.\n[Agent] Yellowfin tuna sashimi at sixty-eight per kilo, salmon Grade A at nineteen seventy-five. Placing the order now. Order ORD202600042902 confirmed. Total of fifteen thousand five hundred seventy-five dollars. Your credit balance is now seventy-three thousand eight hundred seventy-five on a one-twenty-thousand limit.\n[Caller] Credit card for this one, don't use the terms line.\n[Agent] Go ahead with the card number.\n[Caller] 5555444433332222, twelve twenty-eight, CVV 881.\n[Agent] Charged to the card ending 2222 for fifteen thousand five hundred seventy-five. Done.\n[Caller] Thanks.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

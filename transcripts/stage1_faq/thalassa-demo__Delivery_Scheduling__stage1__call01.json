@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, what areas do you deliver to?\n[Agent] We currently deliver overnight across the Northeast, Mid-Atlantic, Southeast including Florida, Midwest metros, Texas metros, and Pacific coastal markets. Specific ZIP codes are covered via our route map in the portal.\n[Caller] Do you run Sunday deliveries?\n[Agent] We don't run standard Sunday deliveries. Our delivery schedule is Monday through Saturday. Sunday service is available for large accounts like cruise lines by special arrangement.\n[Caller] And holidays?\n[Agent] We observe Christmas Day, New Year's Day, and Thanksgiving. Deliveries shift one day earlier on holiday weeks. A holiday schedule memo goes out two weeks in advance.\n[Caller] Perfect, thank you.\n[Agent] You're welcome. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

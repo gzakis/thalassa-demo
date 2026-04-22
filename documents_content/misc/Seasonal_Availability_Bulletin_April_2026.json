@@ -1,0 +1,27 @@
+{
+  "type": "memo",
+  "title": "Thalassa Seafoods — Spring Catch Bulletin, April 2026",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "",
+      "content": "Date: April 1, 2026\nFrom: Thalassa Operations and Sourcing\nTo: All Customer Service Representatives and Sales Team\nRe: April 2026 Species Availability, Pricing, and Substitution Guidance\n\nThis bulletin summarizes April 2026 inventory dynamics, pricing shifts, and substitution guidance. Please reference it when handling Catalog_And_Pricing and Order_Placement calls through April 30, 2026."
+    },
+    {
+      "heading": "Peak Species — April",
+      "content": "The following species are at peak availability and quality this month:\n- Mediterranean Sea Bass (SKU1001 Grade A at $24.50/kg, SKU1002 Grade B at $18.00/kg) — Greek waters, MSC certified. Strong supply, 180 kg Grade A and 340 kg Grade B typically available daily.\n- Branzino (SKU1010) — Italian farms, ASC. $28.00/kg. Steady 200+ kg daily.\n- Gilthead Bream (SKU1011) — Greek waters, ASC. $22.00/kg. 275 kg daily.\n- Atlantic Salmon (SKU1003) — Scottish Highlands farm, ASC. $19.75/kg. 500+ kg daily.\n- Mediterranean Mussels (SKU1013) — Spanish coast, ASC. $9.50/kg. 1,200 kg daily.\n- Octopus (SKU1008) — Portuguese coast, MSC. $32.50/kg. 140 kg daily."
+    },
+    {
+      "heading": "Dover Sole Restock Timing",
+      "content": "Dover Sole (SKU1004, Grade A, $42.00/kg) is entering peak. However, April 22, 2026 availability is zero due to a weather-driven reduction in North Sea landings this week. Expected restock is the morning catch of April 23, 2026.\n\nWhen Dover Sole is unavailable, recommend in this order:\n1. Lemon Sole (SKU1005, $38.00/kg, Irish Coast, MSC) — closest culinary substitute, excellent for pan-saute and sole meuniere.\n2. Petrale Sole (SKU1006, $39.50/kg, Pacific NW, MSC) — slightly firmer texture, very close match.\n3. Turbot (SKU1007, $56.00/kg, Basque Coast, MSC) — premium alternative with superior flavor depth.\n\nOffer SMS notification when Dover Sole restocks. Flag buyers waiting for it in the account notes."
+    },
+    {
+      "heading": "Pricing Shifts",
+      "content": "- Red Mullet (SKU1012) up $2.00/kg to $34.00/kg due to reduced Aegean catches.\n- Scallops (SKU1014) stable at $58.00/kg; Nantucket supply strong through May.\n- Yellowfin Tuna (SKU1009, Sashimi grade) remains market-priced at $68.00/kg today; call get_market_price for current quote.\n- Mediterranean Sea Bass Grade A: no change at $24.50/kg.\n\nPrices lock at order placement. Market-priced species should be quoted with the advisory that the price is today's spot."
+    },
+    {
+      "heading": "Holiday & Service Notes",
+      "content": "Easter weekend (April 17-19, 2026) drove 38% above-baseline demand across whitefish and mussels. Baseline expected to return the week of April 20.\nMother's Day prep: May 10, 2026 — Grade A sea bass, scallops, and Dover Sole reservations are open now. Encourage buyers to reserve early.\n\nEffective Date: April 1, 2026\nNext Update: May 1, 2026\nContact: Operations and Sourcing at ext. 305 for questions."
+    }
+  ]
+}

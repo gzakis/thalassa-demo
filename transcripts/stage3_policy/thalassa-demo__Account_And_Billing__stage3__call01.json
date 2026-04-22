@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Checking credit limit and latest invoice status.\n[Agent] Business account number, please?\n[Caller] AC78234.\n[Agent] Account PIN?\n[Caller] 2054.\n[Agent] And the last four of the EIN on file, please?\n[Caller] 9942.\n[Agent] Identity verified. Marina Bay Catering. Running get_credit_limit and get_invoice_status. Credit limit twenty-two thousand dollars, current balance six thousand one hundred twenty dollars, available credit fifteen thousand eight hundred eighty. No open invoices past due. Per our seven-day grace period policy, no late fees currently accrue. Anything else?\n[Caller] Pay the current statement in full by ACH.\n[Agent] Running ACH for six thousand one hundred twenty dollars on file. To confirm, processing six thousand one hundred twenty dollars ACH debit. Proceed?\n[Caller] Yes.\n[Agent] Payment processed. Confirmation number PMT202694201. Anything else?\n[Caller] No.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

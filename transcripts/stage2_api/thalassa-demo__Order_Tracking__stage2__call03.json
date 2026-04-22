@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thalassa Seafoods, how can I help?\n[Caller] Tracking ORD202600042873 for Palmera Resort.\n[Agent] Let me pull it up. Order delivered at five twelve AM this morning. Twenty-two kilos of octopus Grade A. Driver Raj Chatterjee.\n[Caller] My team just unpacked it and the smell is off. Am I still within the claims window?\n[Agent] Um, I'm not sure what the claims window is exactly. I see the delivery time but I don't have the policy documented for what the cutoff is.\n[Caller] I thought it was twenty-four hours.\n[Agent] I really can't confirm that, I don't have policy information.\n[Caller] Also I see a temperature excursion flag on your end, can you explain what that means?\n[Agent] I do see a quality_flag value of TEMPERATURE_EXCURSION on the order. But I don't know what the protocol is for that, whether it triggers automatic credit or requires claims review.\n[Caller] This is ridiculous. I have to feed a hundred and twenty guests tonight.\n[Agent] I'm sorry. I'll transfer you to Claims.\n[Caller] Please hurry.\n[Agent] Transferring now.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent lacks policy knowledge on claims window and temperature excursion protocol",
+  "transfer_point": "Claims_Queue"
+}

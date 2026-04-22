@@ -1,0 +1,31 @@
+{
+  "type": "memo",
+  "title": "Thalassa Seafoods — Cold Chain Incident Protocol, Revised March 15, 2026",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "",
+      "content": "Date: March 15, 2026\nFrom: Thalassa Operations Leadership and QA\nTo: All Customer Service Representatives, Claims, and Dispatch\nRe: Revised Protocol for Temperature Excursions and Mid-Service Emergencies — Effective Immediately\n\nThis memo supersedes the Cold Chain Incident Protocol dated October 2024. Please read it carefully and file it with your active reference materials."
+    },
+    {
+      "heading": "Background",
+      "content": "Over the past six months, our customer experience data has shown that buyer satisfaction during a cold-chain incident depends more on how quickly we act than on procedural correctness. The prior protocol required all temperature-excursion and spoilage claims to be routed to the Claims_Queue, where the wait can be 20-30 minutes. During that wait, buyers in active service were stranded — and many of them are now filing claims with frustration that is avoidable.\n\nEffective March 15, 2026, agents are authorized to take immediate action on mid-service emergencies and confirmed temperature excursions without waiting for Claims review. This is the single largest change to the claims workflow in three years."
+    },
+    {
+      "heading": "On-the-Spot Credit Authority",
+      "content": "Agents are authorized to issue on-the-spot credits via issue_credit_note up to $2,500 per incident without supervisor approval when ALL of the following apply:\n1. The buyer reports a mid-service emergency (active or imminent service within 3 hours).\n2. The issue is spoilage, temperature excursion, wrong/short item, or damaged product.\n3. The order is within the 24-hour claims window OR a Thalassa-detected quality flag (TEMPERATURE_EXCURSION) is present on the order.\n4. The buyer provides photographic evidence OR the account has a 12+ month clean history.\n\nCredits are flagged EMERGENCY_CREDIT and reviewed by a Claims supervisor within 48 hours. Routine post-incident review is expected; it is not a penalty. Deviations are coached, not punished."
+    },
+    {
+      "heading": "Emergency Replacement Dispatch",
+      "content": "When on-the-spot credit is issued, the agent is authorized to dispatch an emergency replacement from the nearest active route via Dispatch Console. The agent may commit to a replacement under the following limits:\n- Replacement value up to $2,500: no approval needed.\n- Replacement value $2,500 to $5,000: supervisor notification within 24 hours.\n- Replacement value over $5,000: Operations approval required prior to commitment.\n\nThe agent must verify a compatible driver is actively on a route within a practical detour distance. ETA should be communicated precisely (e.g., \"40 minutes\") — never generic."
+    },
+    {
+      "heading": "Background Claim Filing",
+      "content": "After on-the-spot credit and replacement are handled, the agent files the formal claim in the background via file_claim. The claim record should include:\n- Order number.\n- Issue type and affected SKU/quantity.\n- Credit issued and replacement dispatched.\n- Photographic evidence if provided.\n- Agent notes on mid-service context.\n\nThe buyer does not need to remain on the line for the formal claim filing. Close the call once the customer is satisfied that credit and replacement are in motion."
+    },
+    {
+      "heading": "Reference Example",
+      "content": "Saturday, April 18, 2026 — Chef Antoine Dubois at Palmera Resort Kitchens (AC38901) calls at 6:45 PM. Delivery ORD202600042873 contained 22 kg of octopus which arrived spoiled due to a refrigeration failure on truck TRK31 between 03:20 and 04:55. The order was delivered before the quality flag was caught. The resort has 120 covers for dinner service at 7:30 PM.\n\nCorrect handling under revised protocol:\n1. Acknowledge the emergency. Do not transfer to Claims_Queue.\n2. Authenticate (AC38901 + order number).\n3. Pull the order and confirm the TEMPERATURE_EXCURSION flag.\n4. Issue on-the-spot credit for the $715 octopus line item.\n5. Dispatch replacement from the FL-South route (driver Raj Chatterjee, truck TRK31 or nearest active) with ETA ~40 minutes. (If TRK31 is the affected truck, reroute from an adjacent route.)\n6. Offer to text the operations manager with context so the chef doesn't repeat himself.\n7. File the formal claim in the background.\n\nEffective Date: March 15, 2026\nContact: Operations Leadership at ext. 101 or QA at ext. 102 for questions."
+    }
+  ]
+}

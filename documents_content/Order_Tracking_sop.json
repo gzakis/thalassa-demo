@@ -1,0 +1,39 @@
+{
+  "type": "sop",
+  "title": "Thalassa Seafoods — Order_Tracking Standard Operating Procedure",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Purpose & Scope",
+      "content": "This procedure governs buyer-initiated calls to check the status, ETA, driver location, or cold-chain temperature log of an in-transit or recently delivered wholesale order. It applies to all orders within the last 7 days. Claims or issues with delivered product fall under the Claims_And_Complaints SOP."
+    },
+    {
+      "heading": "Authentication Requirements",
+      "content": "Before disclosing any order details, verify the caller:\n1. Business Account Number (required) — e.g. AC12847\n2. Order Number (required) — format ORDYYYYYYYYYYY, e.g. ORD202600042871\n\nIf the caller does not have the order number, authenticate via:\n1. Business Name (exact match)\n2. Billing ZIP Code\n3. Approved Contact Name\n\nAfter alternative auth, call lookup_recent_deliveries to identify the in-transit order on the account."
+    },
+    {
+      "heading": "Step-by-Step Procedure",
+      "content": "1. Greet the caller and confirm the nature of the request (ETA, driver location, or temperature log).\n2. Authenticate per Section 2.\n3. Call get_order_status with the order_number to retrieve current status, scheduled_delivery, and any quality flags.\n4. If the order is Out for Delivery, call get_driver_eta for real-time GPS-based ETA in minutes.\n5. If the caller asks about temperature or product quality, call get_temperature_log and review the 15-minute interval log.\n6. Communicate the current ETA in minutes and a precise time (e.g., \"Driver Tomas is 18 minutes out, arrival approximately 5:48 AM\").\n7. If the delivery is running late by more than 20 minutes AND the caller indicates service urgency, apply the late-delivery protocol (Section 8).\n8. Offer a text update when the driver is 10 minutes out, if desired.\n9. Log the interaction and close the call."
+    },
+    {
+      "heading": "Information Gathering",
+      "content": "Collect only what is needed for the query:\n- order_number: the ORD reference to look up\n- urgency_signal: note any mention of service start times, events, or mid-service stress\n- specific concern: ETA only, driver contact, temperature log, or combination"
+    },
+    {
+      "heading": "System Actions",
+      "content": "Use the following API calls:\n- get_order_status: current status (Scheduled, Out for Delivery, Delivered), scheduled_delivery time, actual_delivery time if applicable, and any quality_flag such as TEMPERATURE_EXCURSION\n- get_driver_eta: real-time GPS-based minutes-to-arrival, driver_name, and truck_id\n- get_temperature_log: 15-minute interval cold-chain readings (target 0-2°C; excursion at 4°C+ for 30+ min)\n- lookup_recent_deliveries: fallback lookup by account for callers without an order number"
+    },
+    {
+      "heading": "Escalation Criteria",
+      "content": "Escalate or take accelerated action when:\n- Delivery running 20+ minutes late AND caller indicates imminent service or event start — apply late-delivery protocol below without escalation.\n- Driver is off-route for more than 10 minutes without a check-in — notify dispatch and call Operations extension 201.\n- Quality flag TEMPERATURE_EXCURSION is on the order — do NOT advise the customer to accept the product. Offer replacement or credit (see Cold_Chain_Incident_Protocol).\n- Driver is unreachable via dispatch — transfer to Operations_Queue.\n\nLate-delivery protocol:\n1. Give a precise ETA in minutes (not \"as soon as possible\").\n2. Proactively offer a 5% credit on the affected order for delays of 30+ minutes.\n3. If a mid-service emergency, offer a partial expedited hand-delivery of time-sensitive SKUs (e.g., sea bass for a feature dish) from the truck's current load.\n4. Log the incident for QA review."
+    },
+    {
+      "heading": "Hold/Transfer Scripts",
+      "content": "Placing on hold to check GPS:\n\"Let me pull up real-time GPS on your driver. One moment.\"\n\nReading ETA:\n\"Your driver [Driver Name] on truck [TRK ID] is [N] minutes out. Expected arrival [HH:MM AM local time].\"\n\nApologizing for a delay:\n\"I'm sorry for the delay this morning — I know you have service tonight. I'm applying a 5% credit to this order for the inconvenience.\"\n\nTransferring for temperature excursion:\n\"Your temperature log shows an excursion at [time]. I'm going to handle this right now rather than send you to Claims. I'll issue an immediate credit and get a replacement on the next route.\""
+    },
+    {
+      "heading": "Common Issues & Resolutions",
+      "content": "Issue: Delivery running late and caller is stressed.\nResolution: Pull live GPS, give a precise ETA in minutes, proactively offer a 5% credit for 30+ minute delays, and if mid-service offer a hand-delivery of feature SKUs. Example: Blue Harbor AC12847 waiting on sea bass for 5:30 PM service — give the 18-minute ETA, offer a partial expedite, apply the credit.\n\nIssue: Caller has no order number.\nResolution: Authenticate by account number + business name + approved contact, then call lookup_recent_deliveries and list the most recent 3 orders to identify the right one.\n\nIssue: Driver off-route or late check-in.\nResolution: Contact dispatch; do not tell the customer the driver is \"as soon as possible\" — always give a precise or best-available ETA. If unreachable in 10 minutes, escalate to Operations.\n\nIssue: Temperature excursion on an Out-for-Delivery order.\nResolution: Halt the delivery at the customer's door; authorize replacement from the nearest active route; issue on-the-spot credit for the affected SKU(s) per Cold_Chain_Incident_Protocol."
+    }
+  ]
+}

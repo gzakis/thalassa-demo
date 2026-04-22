@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] I want to dispute a charge. Invoice INV20268214, five thousand eight hundred ninety dollars, account AC51204.\n[Agent] Wanderlust Catering. I see the invoice, marked past due fifteen days.\n[Caller] Right, I want to dispute it because I think half the items were short. Can you adjust it?\n[Agent] I don't know if I have authority to adjust an invoice or if that needs a manager. I can see the invoice but I don't know the dispute workflow.\n[Caller] Is there a process or does someone need to approve?\n[Agent] I don't know the thresholds for when a manager needs to approve a dispute, or if past-due invoices have a different path.\n[Caller] Also I haven't paid because of this dispute. Is my account frozen?\n[Agent] I don't know what the past-due policy is for order freezes either. I can see you're fifteen days past due but I don't know if that triggers anything.\n[Caller] This isn't going anywhere.\n[Agent] Transferring to Billing.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent lacks policy knowledge on invoice disputes and past-due order freeze thresholds",
+  "transfer_point": "Billing_Queue"
+}

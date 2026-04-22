@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, can you tell me today's price per kilo on Mediterranean sea bass Grade A, and check if you have at least twenty kilos available?\n[Agent] I'd love to, but at the moment I don't have access to our live catalog or inventory system, so I can't quote today's specific price or availability for you. I can tell you that sea bass is typically in our catalog year-round, but the daily price and stock need to come from a rep.\n[Caller] I just need a number. Can't you look it up?\n[Agent] I really apologize, I'm not able to pull live market pricing right now. Let me transfer you to our sales queue where someone can give you today's exact price and availability.\n[Caller] Okay, thanks.\n[Agent] Transferring you now. Have a good day.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "No access to daily catalog or live market pricing",
+  "transfer_point": "Sales_Queue"
+}

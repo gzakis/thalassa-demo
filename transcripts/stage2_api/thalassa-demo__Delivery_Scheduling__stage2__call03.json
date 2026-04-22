@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] I need a rush order for Saturday delivery. Account AC38901.\n[Agent] Palmera Resort. Let me check the schedule. Saturday isn't on your standing schedule. Running request_rush_order.\n[Caller] Is there a fee?\n[Agent] I'm not sure, I don't see the rush fee policy. The system returned 'PENDING_APPROVAL.'\n[Caller] Who approves and how long does it take?\n[Agent] I don't know the approval chain or SLA for rush orders. I don't have the policy.\n[Caller] What's the minimum for a rush order, is there one?\n[Agent] I don't know if there's a minimum threshold.\n[Caller] I have a wedding for two hundred guests. I need to know if this is even possible.\n[Agent] I'm sorry, I don't have enough to advise. Let me transfer you to Sales.\n[Caller] Okay.\n[Agent] Transferring now.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent lacks knowledge on rush order approval policy, fees, and SLAs",
+  "transfer_point": "Sales_Queue"
+}

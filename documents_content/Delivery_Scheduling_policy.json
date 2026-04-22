@@ -1,0 +1,43 @@
+{
+  "type": "policy",
+  "title": "Thalassa Seafoods — Delivery_Scheduling Policy",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "1. Policy Statement",
+      "content": "1.1 Thalassa Seafoods is committed to reliable, flexible delivery scheduling that respects cold-chain integrity and equitable route utilization.\n1.2 This policy governs the modification of delivery windows, rush-order requests, and special delivery instructions for all active accounts."
+    },
+    {
+      "heading": "2. Scope & Applicability",
+      "content": "2.1 This policy applies to all schedule-change requests received between order placement and driver dispatch.\n2.2 Post-dispatch changes require Operations approval and are subject to driver-route feasibility.\n2.3 All agents, the Operations team, and the buyer portal must comply."
+    },
+    {
+      "heading": "3. Definitions",
+      "content": "3.1 \"Delivery Window\" — the 2-hour band during which product is delivered, typically between 4:00 AM and 7:00 AM local time.\n3.2 \"Rush Order\" — an order placed or rescheduled for faster-than-standard delivery, typically involving a $75 fee.\n3.3 \"Split Delivery\" — an agent-authorized workaround that divides an order across two delivery dates/routes at no additional cost.\n3.4 \"Reschedule Save Failure\" — a documented buyer portal bug in which a schedule change is not persisted."
+    },
+    {
+      "heading": "4. Business Rules & Procedures",
+      "content": "4.1 Delivery windows are 2-hour bands, generally 4:00 AM to 7:00 AM local. Cruise line and port accounts may receive 2:00 AM windows.\n4.2 Rush order fee is $75.00 per order.\n4.3 The rush fee is waived automatically when the rush is caused by a Thalassa operational issue (cold-chain excursion, missed delivery, reschedule save failure).\n4.4 Rush orders require available route capacity; agents must verify via get_delivery_schedule before committing.\n4.5 Special instructions (dock access codes, receiving contact changes, ice-pack requirements) are entered on the order and visible to the driver.\n4.6 Weekend delivery availability: Saturday in all serviced metros; Sunday only in Miami, Key West, Fort Lauderdale, and port accounts.\n4.7 Weather-caused reschedules do not incur rush fees and are communicated within 30 minutes of the operational decision."
+    },
+    {
+      "heading": "5. Compliance Requirements",
+      "content": "5.1 All delivery windows must respect cold-chain: no delivery may sit longer than 30 minutes between driver arrival and product transfer into refrigeration.\n5.2 Route adjustments must respect DOT hours-of-service regulations.\n5.3 Special instructions entered on an order become part of the delivery record and are retained for 2 years.\n5.4 Delivery windows must be confirmed verbally or via SMS before taking effect."
+    },
+    {
+      "heading": "6. Grace Periods & Exceptions",
+      "content": "6.1 Standard cutoff: 3:00 PM ET the business day prior; a 30-minute grace period applies.\n6.2 Portal bug exception: where a reschedule was attempted online and failed to save (Reschedule Save Failure), the buyer's original intent is honored without rush fee.\n6.3 First-time rush exception: new accounts receive one waived rush fee within the first 30 days.\n6.4 VIP extension: accounts with 12+ months clean history may request a same-day window change after dispatch at Operations discretion."
+    },
+    {
+      "heading": "7. Approval Thresholds",
+      "content": "7.1 Window changes within the same day and existing route: agent may process without approval.\n7.2 Rush orders under $5,000 in value with available capacity: agent may process with $75 fee.\n7.3 Rush orders $5,000 to $15,000: supervisor approval required.\n7.4 Rush orders over $15,000: Operations leadership approval.\n7.5 Split-delivery workarounds: agent may authorize when no additional route cost is incurred.\n7.6 Out-of-area (non-serviced ZIP) one-time deliveries: Sales quote required."
+    },
+    {
+      "heading": "8. Data Privacy & Handling",
+      "content": "8.1 Receiving contact names and phone numbers attached to a delivery must be handled under the customer's standard data-privacy terms.\n8.2 Delivery address changes require authentication and written confirmation.\n8.3 Dock access codes entered in special_instructions are masked in exported records."
+    },
+    {
+      "heading": "9. Regulatory References",
+      "content": "9.1 DOT 49 CFR Part 395 — Driver Hours of Service\n9.2 HACCP (21 CFR 123) — cold-chain transport requirements\n9.3 State refrigerated transport licensing\n9.4 Thalassa Operations Manual Section 3.1 — Route Management"
+    }
+  ]
+}

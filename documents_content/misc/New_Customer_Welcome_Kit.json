@@ -1,0 +1,43 @@
+{
+  "type": "memo",
+  "title": "Welcome to Thalassa Seafoods — New Customer Guide",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "",
+      "content": "Welcome aboard. We're thrilled to have you trading with Thalassa Seafoods — the Mediterranean wholesale seafood partner for restaurants, hotels, catering companies, cruise lines, fish markets, and institutional kitchens. This kit walks you through everything you need to know in your first 30 days."
+    },
+    {
+      "heading": "Your Account",
+      "content": "Your account number is the alphanumeric reference on your activation email (format AC followed by 5 digits, e.g., AC12847). Keep it handy — you'll use it to place every order. You've also been assigned a 4-digit account PIN for authentication. Your primary contact and any approved additional contacts have been recorded. Any approved contact can place orders of any size with the same authority.\n\nIf anyone else at your business needs to be able to place orders, let us know and we'll add them to your approved contacts list. This is especially common for chefs, sous chefs, and procurement staff."
+    },
+    {
+      "heading": "How to Order",
+      "content": "Three ways to order:\n1. Thalassa Buyer Portal — web and mobile, 24/7. The catalog refreshes at 3:00 PM ET each business day.\n2. Phone — call us and we'll walk through today's catalog, confirm quantities, lock prices, and schedule delivery.\n3. Standing orders — set a recurring delivery (e.g., Mondays and Thursdays) and we'll fulfill it from the day's catalog.\n\nOrder cutoff: 3:00 PM Eastern Time for next-day delivery. Orders after cutoff are handled as rush orders (standard $75 fee, waived when the root cause is a Thalassa operational issue).\n\nMinimum order: $200 per delivery stop. Grade A whole fish ship in 10 kg minimum per species; shellfish 5 kg; sashimi-grade tuna 3 kg."
+    },
+    {
+      "heading": "Delivery Windows",
+      "content": "Our trucks run overnight. Standard delivery windows are 4:00 AM to 7:00 AM local time in 2-hour bands. You can request a narrower window specific to your operation (e.g., 0500-0700). Cruise line and port accounts may receive 2:00 AM windows.\n\nWeekend deliveries: Saturday in all serviced metros; Sunday in Miami, Key West, Fort Lauderdale, and port accounts only.\n\nYou'll get an SMS and email confirmation when the driver scans the manifest at your dock. If no one is there to receive, we try twice, then either use your registered insulated drop box or return the load (with a $95 reattempt fee)."
+    },
+    {
+      "heading": "Freshness and Cold Chain",
+      "content": "Every Thalassa truck maintains product at 0°C to 2°C. Temperature is logged every 15 minutes and the log is available to you on request for any order number. Grade A fish is day-boat catch, processed within 6 hours of landing, and delivered within 24 hours.\n\nIf anything doesn't look right on arrival, do not cook or serve. Photograph the product on the pallet, note the order number and SKU, and call us. Claims are accepted within 24 hours of delivery; mid-service emergencies are handled immediately regardless."
+    },
+    {
+      "heading": "Payment and Billing",
+      "content": "Standard payment terms are Net 14 for active accounts. Net 30 terms are available after 12 months of clean payment history. Invoices are issued at the time of delivery (transactional accounts) or weekly on Fridays (high-volume accounts).\n\nYou may pay via ACH bank transfer (always free), credit card (2.5% fee on payments over $500), or check. Your first three invoices come with an automatic 48-hour on-time grace period as a welcome courtesy."
+    },
+    {
+      "heading": "Claims and Emergencies",
+      "content": "Claims window: 24 hours from delivery.\nWhat we need: order number, issue type, affected quantity, photo evidence.\n\nIf you're in the middle of service and something is wrong: say so on the call. Our agents are authorized to issue on-the-spot credit and dispatch an emergency replacement from the nearest active route — typically 30-60 minutes. You do not need to wait for a Claims queue."
+    },
+    {
+      "heading": "Sustainability",
+      "content": "All wild-capture species carry MSC certification. All farmed species carry ASC certification. We'll provide certificates, origin statements, and chain-of-custody documents for any SKU upon request — perfect for menu claims and marketing."
+    },
+    {
+      "heading": "Key Contacts",
+      "content": "Support phone line: [Your local support number — in your activation email]\nEmail: hello@thalassaseafoods.example\nBuyer Portal: portal.thalassaseafoods.example\nClaims uploads: claims.thalassaseafoods.example\n\nYour dedicated Sales rep's name and contact are in your activation email. They're your go-to for custom quotes, bulk events, and seasonal planning.\n\nWelcome to the family. From the sea to your kitchen, by sunrise."
+    }
+  ]
+}

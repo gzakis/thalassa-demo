@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa, what can I do?\n[Caller] I need to place a large order, twelve thousand dollars' worth for a private event. Account AC56743.\n[Agent] Chefs Kitchen Group. Let me check... okay, I see your account is flagged as at credit limit. Sixty-five thousand out of sixty-five thousand.\n[Caller] I know, I'm calling to see if you can extend. We've been with you four years, never missed a payment.\n[Agent] Um, let me try to place it anyway... the system is blocking the order because you're at your limit. I'm not sure what the policy is for extending credit or if there's a VIP override or anything like that.\n[Caller] Can you call billing on my behalf, or do you have a process for courtesy extension?\n[Agent] I really don't know the procedure for credit extension. I can see your account and your payment history is clean, but I don't know what threshold qualifies for an exception or who can approve it.\n[Caller] That's frustrating. I have an event tomorrow.\n[Agent] I'm sorry. I think the best I can do is transfer you to Billing and let them decide.\n[Caller] Fine, transfer me.\n[Agent] Transferring now.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "Agent lacks policy knowledge on credit extension criteria for VIP accounts",
+  "transfer_point": "Billing_Queue"
+}

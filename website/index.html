@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thalassa Seafoods - Trade FAQ & Help Center</title>
+    <meta name="description" content="Thalassa Seafoods wholesale trade FAQ: ordering, delivery, cold chain, sustainability certifications, claims, and billing for restaurants, hotels, caterers, cruise lines, and markets.">
+    <style>
+        :root {
+            --brand-color: #0b6ea8;
+            --brand-dark: #0e3b5c;
+            --brand-accent: #19b3b3;
+            --brand-light: #e3f1f9;
+            --brand-subtle: #f2f8fc;
+            --text-primary: #0e2435;
+            --text-secondary: #425466;
+            --text-muted: #6b7e91;
+            --border-color: #dde5ec;
+            --card-shadow: 0 1px 3px rgba(14,59,92,0.08), 0 1px 2px rgba(14,59,92,0.04);
+            --card-shadow-hover: 0 6px 18px rgba(14,59,92,0.10), 0 2px 6px rgba(14,59,92,0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: #f4f7fa;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a { color: var(--brand-color); }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--brand-color) 0%, var(--brand-dark) 70%, #082a43 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -8%;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(25,179,179,0.22), transparent 70%);
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -6%;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06), transparent 70%);
+            pointer-events: none;
+        }
+
+        .wave-decoration {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 60px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            color: #ffffff;
+        }
+
+        .logo-text-wrap {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 14px;
+        }
+
+        .header-nav a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover { color: white; }
+
+        .cta-button {
+            background: var(--brand-accent);
+            color: white !important;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 13.5px;
+            letter-spacing: 0.2px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 2px 8px rgba(25,179,179,0.35);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .cta-button:hover {
+            background: #22c7c7;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(25,179,179,0.45);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 56px 24px 96px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(25,179,179,0.18);
+            border: 1px solid rgba(25,179,179,0.35);
+            color: #a7eaea;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 18px;
+        }
+
+        .hero-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #19b3b3;
+            box-shadow: 0 0 0 4px rgba(25,179,179,0.25);
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            margin-bottom: 12px;
+            line-height: 1.15;
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            color: #a7d7ef;
+            font-style: italic;
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .hero p.lead {
+            font-size: 16px;
+            opacity: 0.88;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Search bar */
+        .search-container {
+            max-width: 620px;
+            margin: 32px auto 0;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50px;
+            padding: 13px 22px;
+            backdrop-filter: blur(8px);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .search-box:focus-within {
+            background: rgba(255,255,255,0.22);
+            border-color: rgba(25,179,179,0.6);
+            box-shadow: 0 0 0 4px rgba(25,179,179,0.18);
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.75;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.62);
+        }
+
+        /* Quick category chips */
+        .category-nav {
+            max-width: 1000px;
+            margin: 24px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .category-nav a {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.9);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .category-nav a:hover {
+            background: rgba(25,179,179,0.3);
+            border-color: rgba(25,179,179,0.6);
+            color: white;
+        }
+
+        /* Main content */
+        .main-content {
+            max-width: 1200px;
+            margin: -40px auto 0;
+            padding: 0 24px 60px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .section-intro {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            padding: 28px 32px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section-intro .label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--brand-accent);
+            margin-bottom: 4px;
+        }
+
+        .section-intro h2 {
+            font-size: 22px;
+            color: var(--text-primary);
+            letter-spacing: -0.4px;
+        }
+
+        .section-intro p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-top: 6px;
+            max-width: 760px;
+        }
+
+        .stat-grid {
+            display: flex;
+            gap: 20px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--brand-color);
+            letter-spacing: -0.3px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* FAQ Sections */
+        .faq-grid {
+            display: grid;
+            gap: 22px;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            scroll-margin-top: 20px;
+        }
+
+        .faq-section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            background: var(--brand-subtle);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--brand-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--brand-color);
+        }
+
+        .faq-section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
+
+        .faq-section-header .item-count {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Accordion items */
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .faq-item:last-child { border-bottom: none; }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: background 0.15s, color 0.15s;
+            gap: 16px;
+        }
+
+        .faq-question:hover {
+            background: var(--brand-subtle);
+            color: var(--brand-color);
+        }
+
+        .faq-question .chevron {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+            color: var(--text-muted);
+        }
+
+        .faq-item.active .faq-question .chevron {
+            transform: rotate(180deg);
+            color: var(--brand-color);
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--brand-color);
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 800px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px 24px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .faq-answer-inner strong { color: var(--text-primary); }
+
+        /* Info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            padding: 28px;
+            transition: box-shadow 0.2s;
+        }
+
+        .info-card:hover { box-shadow: var(--card-shadow-hover); }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .info-card-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--brand-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-card-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--brand-color);
+        }
+
+        .info-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-row-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--brand-color);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 14.5px;
+            color: var(--text-primary);
+        }
+
+        .info-value a {
+            color: var(--brand-color);
+            text-decoration: none;
+        }
+
+        .info-value a:hover { text-decoration: underline; }
+
+        /* Hours table */
+        .hours-table { width: 100%; }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #eef2f6;
+            font-size: 14px;
+        }
+
+        .hours-row:last-child { border-bottom: none; }
+
+        .hours-day {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .hours-time { color: var(--text-secondary); }
+        .hours-closed { color: var(--text-muted); font-style: italic; }
+
+        .hours-note {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background: #fff7e6;
+            border-left: 3px solid #f5a623;
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: #6b4a15;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--brand-dark);
+            color: rgba(255,255,255,0.75);
+            padding: 36px 24px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand-accent), var(--brand-color), var(--brand-accent));
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .footer-brand svg {
+            width: 22px;
+            height: 22px;
+            color: var(--brand-accent);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--brand-accent); }
+
+        .footer-copy {
+            font-size: 12.5px;
+            width: 100%;
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.55);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .hero .tagline { font-size: 15px; }
+            .hero p.lead { font-size: 14.5px; }
+            .header-nav a:not(.cta-button) { display: none; }
+            .info-grid { grid-template-columns: 1fr; }
+            .faq-question { padding: 16px 18px; font-size: 14px; }
+            .faq-answer-inner { padding: 0 18px 16px 18px; font-size: 14px; }
+            .faq-section-header { padding: 16px 18px; }
+            .info-card { padding: 22px; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+            .section-intro { padding: 22px; }
+            .stat-grid { margin-left: 0; width: 100%; justify-content: space-around; }
+            .logo-sub { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 40px 16px 80px; }
+            .main-content { padding: 0 16px 40px; }
+            .hero h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12c2-3 5-4 8-4 4 0 7 1.5 10 4-3 2.5-6 4-10 4-3 0-6-1-8-4z"/>
+                        <circle cx="17" cy="11" r="0.8" fill="currentColor"/>
+                        <path d="M20 12l2-2v4z" fill="currentColor" stroke="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text-wrap">
+                    <span class="logo-text">Thalassa Seafoods</span>
+                    <span class="logo-sub">Mediterranean Wholesale</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+                <a href="#hours">Hours</a>
+                <a href="#trade-portal" class="cta-button">Log in to Trade Portal</a>
+            </nav>
+        </div>
+
+        <div class="hero">
+            <div class="hero-badge"><span class="dot"></span>Today's catch dispatched by sunrise</div>
+            <h1>Trade Partner Help Center</h1>
+            <div class="tagline">"From the sea to your kitchen, by sunrise."</div>
+            <p class="lead">Everything wholesale buyers need to know about ordering, delivery, cold chain, sustainability, claims, and billing with Thalassa Seafoods.</p>
+            <div class="search-container">
+                <div class="search-box">
+                    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" placeholder="Search the trade FAQ (e.g. 'minimum order', 'HACCP', 'claims')..." id="searchInput" autocomplete="off">
+                </div>
+            </div>
+            <nav class="category-nav" aria-label="Quick categories">
+                <a href="#Minimum_Order_Requirements">Ordering</a>
+                <a href="#Delivery_Areas_And_Schedules">Delivery</a>
+                <a href="#Cold_Chain_Protocol">Cold Chain</a>
+                <a href="#Sustainability_And_Sourcing">Sustainability</a>
+                <a href="#HACCP_Documentation">HACCP</a>
+                <a href="#Claims_Process_And_Window">Claims</a>
+                <a href="#Payment_Terms_And_Credit">Billing</a>
+            </nav>
+        </div>
+
+        <svg class="wave-decoration" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#f4f7fa"/>
+        </svg>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <section class="section-intro" aria-label="About this help center">
+            <div>
+                <div class="label">Trade FAQ</div>
+                <h2>Answers built for professional kitchens</h2>
+                <p>Thalassa Seafoods supplies Mediterranean-quality fish and shellfish to restaurants, hotels, caterers, cruise lines, and retail markets across the United States. Use the search above or browse the 20 topics below.</p>
+            </div>
+            <div class="stat-grid" aria-hidden="true">
+                <div class="stat"><div class="stat-value">4AM</div><div class="stat-label">Delivery start</div></div>
+                <div class="stat"><div class="stat-value">0-2&deg;C</div><div class="stat-label">Cold chain</div></div>
+                <div class="stat"><div class="stat-value">24h</div><div class="stat-label">Claims window</div></div>
+            </div>
+        </section>
+
+        <!-- FAQ Sections -->
+        <div class="faq-grid" id="faq">
+
+            <!-- 1. Minimum Order Requirements -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+                    <div>
+                        <h2 id="Minimum_Order_Requirements">Minimum Order Requirements</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What is the minimum order value for a Thalassa Seafoods delivery?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Our standing minimum for a next-day delivery is <strong>$200 per stop</strong>. This covers truck routing, insulated packaging, and ice. Orders under that threshold can still be placed but will incur a $35 small-order surcharge, or they can be combined with another location on the same account to reach the minimum.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Is there a minimum case or quantity requirement per species?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Most whole-fish SKUs ship in <strong>10kg case weights</strong> packed in crushed ice. You can order in 2kg increments within a case, and full cases are preferred when available to preserve freshness. Certain premium items (turbot, sashimi-grade tuna, day-boat catch) may have a 4kg minimum per species on a given day.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Do minimums change for multi-location groups or event catering orders?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Multi-location accounts can aggregate across drops to hit the $200 minimum per truck run. Event catering with 72+ hours notice can drop to a $150 minimum per stop. Cruise line provisioning and bulk hotel accounts are bespoke - speak to your account manager for sailing-schedule and banquet pricing terms.</div></div>
+                </div>
+            </div>
+
+            <!-- 2. Catalog Access Methods -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+                    <div>
+                        <h2 id="Catalog_Access_Methods">Catalog Access Methods</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How can I see what's fresh today?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Today's catalog refreshes at <strong>3:00 AM EST</strong> every market day and is available three ways: (1) the Trade Portal dashboard (web), (2) a daily SMS or email "Dock Sheet" with market prices, and (3) by calling our trade line at 212-555-0100 and asking for the daily catalog. Your account rep can set up automated morning delivery of the Dock Sheet.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I place orders directly through the Trade Portal?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. The Trade Portal lets approved contacts place, edit, and track orders; view live availability in kilograms; download HACCP certificates of analysis; and pull invoices. Pricing shown in the Portal is the live <strong>market price</strong> and locks the moment the order is confirmed.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Do you publish market prices in advance?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Because our pricing follows dock prices, formal next-day prices publish at 3:00 AM EST. We do publish <strong>indicative weekly ranges</strong> in the Monday morning "Catch Bulletin" so chefs can plan specials. Contract customers (cruise lines, large hotel groups) can lock 30-day blended pricing - ask your rep.</div></div>
+                </div>
+            </div>
+
+            <!-- 3. Seasonal Availability -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                    <div>
+                        <h2 id="Seasonal_Availability">Seasonal Availability</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Which species are at peak right now?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Peak species rotate with the Mediterranean and Atlantic harvest calendars. Spring (April-May) is strong for <strong>Mediterranean sea bass, branzino, gilthead bream, octopus, and red mullet</strong>. Summer favors yellowfin tuna and sardines; autumn brings turbot and Dover sole; winter is prime for scallops and Atlantic salmon from our Scottish partner farms.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What happens if a species I ordered is out of stock?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">If a species sells out between order and dispatch, we will (a) call or text you within 15 minutes, (b) propose 2-3 <strong>culinary substitutes</strong> at matched or better pricing (e.g. Lemon Sole or Petrale Sole for Dover Sole), and (c) hold your spot on the next morning's catch with a priority restock flag. You will never be silently short-shipped.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How far in advance should I book seasonal specialties?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">For peak-season items with tight supply (Dover Sole, sashimi-grade yellowfin, day-boat turbot), we recommend booking <strong>48-72 hours in advance</strong>. For larger events (weddings, charter sailings, 100+ covers), lock in 5-7 days ahead and we will stage product against your date.</div></div>
+                </div>
+            </div>
+
+            <!-- 4. Specialty Requests -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
+                    <div>
+                        <h2 id="Specialty_Requests">Specialty Requests</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can you source specialty or off-catalog species on request?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Our buyers work the Boston, Portland, Fulton, San Francisco, and Fort Lauderdale exchanges daily and maintain direct relationships with day boats on the Greek, Italian, Basque, Portuguese, and Scottish coasts. Specialty requests (e.g. Icelandic langoustine, wild loup de mer, Mediterranean shrimp) typically require <strong>48-72 hours</strong>. Drop your request into the Portal or email trade@thalassa-seafoods.example.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Do you accept custom cut and prep specs?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Our processing floor handles <strong>custom fillet weights, pin-boning, skin-on/skin-off, butterfly, portion-cut steaks, and sashimi blocks</strong>. Whole fish vs fillet has different pricing, and yield losses are reflected. Standing cut sheets can be saved to your account so every order follows your chef's spec.</div></div>
+                </div>
+            </div>
+
+            <!-- 5. Emergency Orders -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+                    <div>
+                        <h2 id="Emergency_Orders">Emergency Orders</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I place a same-day or rush order after the cutoff?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Rush orders are possible subject to route availability. Call 212-555-0100 and ask for a "rush exception." If a truck is already routed to your ZIP code, we can usually tuck in a small add-on (under 25kg) for a <strong>$45 rush fee</strong>. Full same-day deliveries outside the standard route require manager approval and a 90-minute minimum lead time.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What do I do if product arrives spoiled during service?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Call our trade line immediately - say "<strong>mid-service emergency</strong>" and you will route directly to an on-call supervisor. We have on-the-spot credit authority for spoilage flagged during service hours and can dispatch an emergency replacement from the nearest active delivery route (typically 40-60 minute ETA depending on your location). The formal claim is filed in the background so your kitchen stays focused.</div></div>
+                </div>
+            </div>
+
+            <!-- 6. Delivery Areas And Schedules -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg></div>
+                    <div>
+                        <h2 id="Delivery_Areas_And_Schedules">Delivery Areas And Schedules</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Which regions do you service and when?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Thalassa runs refrigerated routes across the <strong>US Northeast, Mid-Atlantic, Southeast, Gulf Coast, and West Coast</strong>. Deliveries land <strong>4:00 AM - 7:00 AM local time</strong> Monday through Saturday so product hits your walk-in before prep begins. Cruise provisioning windows run earlier (2:00-5:00 AM) to match sailing schedules.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What is the order cutoff for next-day delivery?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">The standard order cutoff is <strong>4:00 PM EST, 24 hours before your delivery window</strong>. Saturday deliveries must be booked by 4:00 PM Friday. Hot-run exceptions may still be possible after the cutoff if a truck for your ZIP hasn't dispatched - call the trade line.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Do you deliver on weekends?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Saturday deliveries run on every route. <strong>Sunday deliveries are not scheduled</strong> - Monday is the soonest next window for Saturday-placed orders. Event catering for Sunday service should land Saturday early AM and be stored per our cold chain guidance.</div></div>
+                </div>
+            </div>
+
+            <!-- 7. Holiday Schedule -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+                    <div>
+                        <h2 id="Holiday_Schedule">Holiday Schedule</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Which holidays are the docks and trucks closed?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Thalassa observes <strong>New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, and Christmas Day</strong>. Good Friday and Christmas Eve run on reduced routes. A full year-ahead holiday schedule is published to the Trade Portal every January.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How should I plan holiday menus around the closures?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">We send a "Holiday Planning Memo" 30 days ahead of each major holiday. Heavy-demand species (scallops for NYE, sea bass for Lent, salmon for Mother's Day, lobster for 4th of July) should be booked <strong>10-14 days in advance</strong>. We will reserve allocation against your purchase order.</div></div>
+                </div>
+            </div>
+
+            <!-- 8. Driver Contact Protocol -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l4 4 4-4m-4-5v9M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/></svg></div>
+                    <div>
+                        <h2 id="Driver_Contact_Protocol">Driver Contact Protocol</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I contact the driver directly if my delivery is running late?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">For safety reasons we ask that drivers are not called while on the road. Instead, call our trade line or use the Portal's "Track Order" view - both give you a <strong>live GPS-backed ETA</strong> accurate to within a few minutes. If the delay is service-critical, dispatch can text the driver or reroute priority boxes directly.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Who should the driver hand off to at my location?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">We deliver to the receiving dock or service entrance you have on file. If nobody is on site at the delivery window, the driver will call your primary receiving contact and follow your standing instructions (e.g., leave in a cooler box, try again in 20 minutes, return to depot). Missed deliveries with no receiving instructions carry a $65 redelivery fee.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What if there's a problem with the driver or truck on delivery?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Escalate to the trade line immediately and quote the driver ID and truck ID from the delivery receipt. Our ops team will pull the truck's <strong>temperature log (every 15 minutes)</strong> and route data in real time. If a cold chain incident is confirmed, we initiate the Cold Chain Incident Protocol automatically.</div></div>
+                </div>
+            </div>
+
+            <!-- 9. Cold Chain Protocol -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div>
+                    <div>
+                        <h2 id="Cold_Chain_Protocol">Cold Chain Protocol</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What temperature is product held at from dock to delivery?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Our unbroken cold chain holds fresh product between <strong>0&deg;C and 2&deg;C</strong> from dock through processing, storage, and refrigerated transport. Temperature is logged every <strong>15 minutes</strong> on every case and on every truck; logs are available on request.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I get a copy of the temperature log for a specific delivery?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. The Trade Portal shows the average truck temperature next to every completed delivery. Full 15-minute logs are downloadable as a PDF for regulatory, QA, or customer audit needs. Cruise lines and hotels typically pull these with every shipment.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What happens if a truck has a refrigeration incident en route?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Any temperature excursion above 4&deg;C automatically triggers our <strong>Cold Chain Incident Protocol</strong>: product is flagged as quality-compromised, your delivery is held or replaced with fresh stock from the nearest depot, and you receive proactive notification before arrival. You will never knowingly receive flagged product.</div></div>
+                </div>
+            </div>
+
+            <!-- 10. Multi-Location Accounts -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+                    <div>
+                        <h2 id="Multi_Location_Accounts">Multi Location Accounts</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How do multi-location restaurant groups manage their account?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Restaurant groups, hotel portfolios, and cruise line procurement operate under a <strong>single master account with location-level delivery maps</strong>. Each location gets its own delivery window, receiving contact, and standing order sheet, but all orders roll up to one credit limit and one billing cycle. Location-level reporting is available monthly.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can different chefs from the same group place orders independently?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Each approved contact on the account gets their own Portal login and can be scoped to specific locations. Head of Procurement sees the whole group; Exec Chefs see only their own site. Changes to approved contacts require a signed authorization from the primary account contact.</div></div>
+                </div>
+            </div>
+
+            <!-- 11. Product Freshness Standards -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div>
+                    <div>
+                        <h2 id="Product_Freshness_Standards">Product Freshness Standards</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What do your grade tiers (A, B, C) actually mean?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>Grade A</strong> - top tier, day-boat catch with firm flesh, bright eyes, red gills, zero off-odor. Built for fine dining. <strong>Grade B</strong> - standard commercial, still very fresh, a touch less pristine; most restaurants order this tier. <strong>Grade C</strong> - economy, suited for processing, breading, hotel buffets, and cruise bulk.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What's the difference between day-boat and general catch?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>Day-boat catch</strong> means the fish was caught the same morning and processed the same day - premium freshness, naturally limited supply, usually graded A. General catch may be 1-2 days from water. Day-boat is called out explicitly on the daily catalog and priced accordingly.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Do you offer IQF (flash-frozen) product?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Our IQF products are <strong>flash-frozen at -40&deg;C</strong> within hours of harvest, locking in texture and flavor for extended shelf life. IQF is the preferred choice for cruise lines on longer sailings, catering companies with weather-variable events, and institutional kitchens with prep schedules.</div></div>
+                </div>
+            </div>
+
+            <!-- 12. Sustainability And Sourcing -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                    <div>
+                        <h2 id="Sustainability_And_Sourcing">Sustainability And Sourcing</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Are Thalassa Seafoods products sustainably sourced?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Every wild-caught species we offer carries <strong>MSC (Marine Stewardship Council)</strong> certification, and every farmed species carries <strong>ASC (Aquaculture Stewardship Council)</strong> certification. Certifications are surfaced on the daily catalog next to each SKU and available as PDFs on the Trade Portal.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Where does the product come from geographically?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Our core sourcing network spans the <strong>Greek waters, Italian coastal farms, Spanish coast, Portuguese coast, Basque Coast, Aegean Sea, Irish coast, Scottish Highlands, Pacific Northwest, Indian Ocean, and Nantucket</strong>. Each SKU lists the origin. We prioritize short-boat transit from dock to Thalassa HQ to preserve freshness.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Do you provide sustainability documentation for our CSR reporting?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Absolutely. We provide signed MSC/ASC certificates by SKU, annual sourcing transparency reports, and line-item sustainability declarations suitable for ESG and CSR reporting. Hotels and cruise lines commonly request these for investor and guest communications.</div></div>
+                </div>
+            </div>
+
+            <!-- 13. HACCP Documentation -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+                    <div>
+                        <h2 id="HACCP_Documentation">HACCP Documentation</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Is Thalassa HACCP-compliant end to end?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. <strong>Hazard Analysis and Critical Control Points (HACCP)</strong> is applied from dock to doorstep: receiving, processing, cold storage, loading, transport, and delivery are all documented. We pass annual third-party audits and internal monthly sanitation reviews.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How do I get HACCP certificates of analysis (COAs) for my deliveries?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">COAs and HACCP summaries are attached to every delivery packing list and can also be downloaded per-order from the Trade Portal. Cruise lines, hotel groups, and institutional buyers can enable automated daily emails with COAs batched by route.</div></div>
+                </div>
+            </div>
+
+            <!-- 14. Traceability Records -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg></div>
+                    <div>
+                        <h2 id="Traceability_Records">Traceability Records</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I trace a specific fish back to the dock or farm?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Every case carries a <strong>lot code</strong> that links to vessel or farm ID, catch or harvest date, landing port, processor, cold chain log, and truck ID. Plug the lot code into the Trade Portal's "Trace" tool and the full chain-of-custody timeline displays in seconds.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How long do you retain traceability records?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">We retain full traceability, temperature, and HACCP records for <strong>7 years</strong>, exceeding FDA requirements. Records for recall-relevant lots are flagged and preserved indefinitely. Customers can request historical lookups for audits at no charge.</div></div>
+                </div>
+            </div>
+
+            <!-- 15. Spoilage Protocol -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+                    <div>
+                        <h2 id="Spoilage_Protocol">Spoilage Protocol</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What should I do if I open a box and suspect spoilage?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Stop, don't serve, and do four things: (1) keep the affected product refrigerated, (2) take clear photos of the product, packaging, and temperature probe if available, (3) note the <strong>lot code and order number</strong>, and (4) call the trade line. A claim can be opened on the spot.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How quickly must I report spoilage to be eligible for credit?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Spoilage must be reported within <strong>24 hours of delivery</strong> to remain within the claims window. For mid-service emergencies we credit immediately regardless of timing and reconcile the paperwork after. Photo evidence is required for credit over $150.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Will you replace spoiled product on the same day?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Whenever possible, yes. If a truck is already routed to your ZIP or an emergency hand-delivery is feasible, we will dispatch replacement product (typical ETA <strong>40-60 minutes</strong>). If same-day isn't possible, you will receive an immediate credit note and priority on the next morning's catch.</div></div>
+                </div>
+            </div>
+
+            <!-- 16. Payment Terms And Credit -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+                    <div>
+                        <h2 id="Payment_Terms_And_Credit">Payment Terms And Credit</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What payment terms does Thalassa offer?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Standard credit terms are <strong>Net 21 from invoice date</strong>. Large established accounts (hotel groups, cruise lines) can negotiate Net 30 or Net 45. New accounts typically begin on prepaid or cash-on-delivery (COD) terms and graduate after 3-6 months of consistent payment history.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How are credit limits set and reviewed?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Initial credit limits are set based on business type, trade references, and a standard credit check. We review limits every 6 months and after any material change in buying patterns. <strong>Courtesy short-term extensions</strong> are available for VIP accounts in good standing - ask your account manager.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What happens if my account hits its credit limit mid-order?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">You will be notified immediately. For customers with perfect payment history we can typically offer a 48-hour courtesy credit extension to keep your order moving. Billing will confirm within 1 business day. Accounts with open past-due invoices will need to clear the balance before additional orders ship.</div></div>
+                </div>
+            </div>
+
+            <!-- 17. Invoice And Billing Cycle -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h6"/></svg></div>
+                    <div>
+                        <h2 id="Invoice_And_Billing_Cycle">Invoice And Billing Cycle</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>When are invoices issued?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Invoices are generated automatically <strong>the evening of delivery</strong> and emailed to the billing contact on file. You can also download them anytime from the Trade Portal. Group accounts can choose weekly consolidated invoicing instead of per-delivery.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What payment methods do you accept?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">We accept <strong>ACH, wire, business check, and major commercial credit cards</strong> (2.9% processing surcharge on cards over $5,000). ACH is the recommended and fastest-clearing method. AutoPay can be enabled per invoice or as a standing rule in the Portal.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How do I dispute a charge or line item on an invoice?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">File a dispute from the Portal (recommended), email <a href="mailto:billing@thalassa-seafoods.example">billing@thalassa-seafoods.example</a>, or call the trade line and ask for Billing. Include the <strong>invoice number, disputed line, and reason</strong>. Simple disputes are resolved within 2 business days; complex disputes may require a manager review.</div></div>
+                </div>
+            </div>
+
+            <!-- 18. Account Setup For New Businesses -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg></div>
+                    <div>
+                        <h2 id="Account_Setup_For_New_Businesses">Account Setup For New Businesses</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How do I open a trade account?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Call the trade line or email trade@thalassa-seafoods.example. A Sales rep will typically call back <strong>within 2 hours</strong> to walk you through the new-account packet: business details, EIN, food-service license, two trade references, and delivery address. New accounts are commonly active within 3-5 business days.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I order before my credit application is approved?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. New businesses typically start on <strong>prepaid or COD</strong> terms and can place orders immediately once business verification is complete. Credit terms kick in after approval, usually within 5 business days of receiving your completed packet.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What does the onboarding experience look like?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Every new account receives the <strong>Thalassa Welcome Kit</strong> covering ordering hours, delivery windows, cold chain, HACCP, and claims process. Your account manager will schedule a 30-minute kickoff call, set up your Portal login, and tune your standing order sheet within the first week.</div></div>
+                </div>
+            </div>
+
+            <!-- 19. Cash vs Credit Accounts -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                    <div>
+                        <h2 id="Cash_vs_Credit_Accounts">Cash Vs Credit Accounts</h2>
+                        <span class="item-count">2 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What's the difference between a cash (COD) and a credit account?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">A <strong>COD account</strong> pays per delivery (ACH or card) and doesn't carry a revolving credit limit - simpler setup, no credit check needed. A <strong>credit account</strong> has a credit limit and Net terms, so you can run a running balance and pay per invoice cycle. Most restaurants, hotels, caterers, and cruise operators use credit accounts once established.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>Can I upgrade from cash to credit terms later?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes - most accounts upgrade after <strong>3-6 months of consistent COD payment history</strong>. The upgrade requires trade references and a standard credit check. Your account manager will proactively flag you for upgrade eligibility when you hit the thresholds.</div></div>
+                </div>
+            </div>
+
+            <!-- 20. Claims Process And Window -->
+            <div class="faq-section">
+                <div class="faq-section-header">
+                    <div class="section-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+                    <div>
+                        <h2 id="Claims_Process_And_Window">Claims Process And Window</h2>
+                        <span class="item-count">3 questions</span>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What is the window to file a claim on a delivery?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">All claims (spoilage, wrong product, short shipment, damage) must be filed within <strong>24 hours of delivery</strong>. Mid-service emergencies are always accepted regardless of clock - call the trade line and the on-call supervisor will take ownership immediately.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>What evidence do I need to submit with a claim?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">For claims over $150, include <strong>photos of the product, packaging, and receiving area</strong>, plus the order number, lot code, and affected kilograms. Smaller claims can be filed by description. For temperature-related claims, our truck temperature log is pulled automatically as supporting evidence.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><span>How are approved claims credited?</span><svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Approved claims generate a <strong>credit note applied to your next invoice</strong> (default) or an immediate ACH refund on request. Credit notes are usually issued within 24 hours of approval. For mid-service spoilage, credit is issued on the spot and paperwork follows later.</div></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-grid">
+
+            <!-- Contact Us -->
+            <div class="info-card" id="contact">
+                <div class="info-card-header">
+                    <div class="info-card-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </div>
+                    <h3>Trade Desk</h3>
+                </div>
+                <div class="info-row">
+                    <svg class="info-row-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <div>
+                        <div class="info-label">Phone</div>
+                        <div class="info-value"><a href="tel:2125550100">(212) 555-0100</a></div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <svg class="info-row-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <div>
+                        <div class="info-label">Email</div>
+                        <div class="info-value"><a href="mailto:trade@thalassa-seafoods.example">trade@thalassa-seafoods.example</a></div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <svg class="info-row-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <div>
+                        <div class="info-label">Headquarters</div>
+                        <div class="info-value">Pier 17, Boston Seafood Exchange, Boston MA 02110</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Hours -->
+            <div class="info-card" id="hours">
+                <div class="info-card-header">
+                    <div class="info-card-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3>Trade Desk Hours</h3>
+                </div>
+                <div class="hours-table">
+                    <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">4:00 AM - 6:00 PM EST</span></div>
+                    <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">4:00 AM - 6:00 PM EST</span></div>
+                    <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">4:00 AM - 6:00 PM EST</span></div>
+                    <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">4:00 AM - 6:00 PM EST</span></div>
+                    <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">4:00 AM - 6:00 PM EST</span></div>
+                    <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">4:00 AM - 6:00 PM EST</span></div>
+                    <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-closed">Closed</span></div>
+                </div>
+                <div class="hours-note">Our hours follow the seafood market. Dock activity starts before sunrise and delivery routes dispatch 4:00-7:00 AM. Mid-service emergencies are supported 24/7 via the trade line.</div>
+            </div>
+
+            <!-- Service Area -->
+            <div class="info-card" id="service-area">
+                <div class="info-card-header">
+                    <div class="info-card-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3>Who We Serve</h3>
+                </div>
+                <div class="info-row"><div><div class="info-label">Restaurants</div><div class="info-value">Fine dining, casual, and neighborhood establishments up and down the East and West coasts.</div></div></div>
+                <div class="info-row"><div><div class="info-label">Hotels & Resorts</div><div class="info-value">Main kitchens, banquet, and room service for urban and resort properties.</div></div></div>
+                <div class="info-row"><div><div class="info-label">Caterers & Events</div><div class="info-value">Event-driven volume with advance booking for weddings, galas, and corporate.</div></div></div>
+                <div class="info-row"><div><div class="info-label">Cruise Lines</div><div class="info-value">Per-sailing bulk provisioning, IQF-preferred, with port-side pickup at major terminals.</div></div></div>
+                <div class="info-row"><div><div class="info-label">Retail Fish Markets</div><div class="info-value">Tuesday/Friday and Wednesday/Saturday delivery slots for retail-grade whole fish.</div></div></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 5-4 8-4 4 0 7 1.5 10 4-3 2.5-6 4-10 4-3 0-6-1-8-4z"/><circle cx="17" cy="11" r="0.8" fill="currentColor"/><path d="M20 12l2-2v4z" fill="currentColor" stroke="none"/></svg>
+                Thalassa Seafoods
+            </div>
+            <div class="footer-links">
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+                <a href="#hours">Hours</a>
+                <a href="#trade-portal">Trade Portal</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 Thalassa Seafoods. From the sea to your kitchen, by sunrise. Pier 17, Boston Seafood Exchange, Boston MA 02110. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Accordion & Search Script -->
+    <script>
+        (function() {
+            'use strict';
+
+            document.querySelectorAll('.faq-question').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    var item = this.closest('.faq-item');
+                    var isActive = item.classList.contains('active');
+                    var section = item.closest('.faq-section');
+                    section.querySelectorAll('.faq-item.active').forEach(function(openItem) {
+                        if (openItem !== item) {
+                            openItem.classList.remove('active');
+                            openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    item.classList.toggle('active', !isActive);
+                    this.setAttribute('aria-expanded', String(!isActive));
+                });
+            });
+
+            var searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    var query = this.value.toLowerCase().trim();
+                    var sections = document.querySelectorAll('.faq-section');
+                    sections.forEach(function(section) {
+                        var items = section.querySelectorAll('.faq-item');
+                        var visibleCount = 0;
+                        items.forEach(function(item) {
+                            var q = (item.querySelector('.faq-question span') || {}).textContent || '';
+                            var a = (item.querySelector('.faq-answer-inner') || {}).textContent || '';
+                            var hay = (q + ' ' + a).toLowerCase();
+                            var matches = !query || hay.indexOf(query) !== -1;
+                            item.style.display = matches ? '' : 'none';
+                            if (matches) visibleCount++;
+                        });
+                        section.style.display = visibleCount === 0 && query ? 'none' : '';
+                    });
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var href = this.getAttribute('href');
+                    if (href === '#' || href.length < 2) return;
+                    var target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, I want to check the status on invoice INV20268214 and pay it.\n[Agent] I appreciate you calling about that. Right now I don't have access to our billing system or account records, so I can't pull up the invoice or take a payment for you. I can answer questions about our billing policies in general.\n[Caller] No, I need to actually pay it.\n[Agent] I'm sorry for the trouble. Let me transfer you to our Billing team who can pull up the invoice and process the payment.\n[Caller] Okay.\n[Agent] Transferring you now. Thank you.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "No access to billing system or payment processing",
+  "transfer_point": "Billing_Queue"
+}

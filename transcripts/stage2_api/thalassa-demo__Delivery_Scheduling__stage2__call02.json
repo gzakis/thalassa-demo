@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] Account AC22876, need to add special instructions for tomorrow's delivery.\n[Agent] Tavern on the Wharf. What instructions?\n[Caller] Gate code is 4471. Side entrance only, main dock is blocked. Also ring the bell at the kitchen door.\n[Agent] Got it, added. Anything else?\n[Caller] Can you also shift my delivery window from five-seven to six-eight?\n[Agent] Running modify_delivery_window. Tomorrow six to eight AM confirmed.\n[Caller] Thanks.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "sop",
+  "title": "Thalassa Seafoods — Order_Placement Standard Operating Procedure",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Purpose & Scope",
+      "content": "This procedure governs the handling of new wholesale seafood orders placed by B2B buyers for next-day delivery. It applies to all order types including one-time, standing, event, and rush orders. All calls requesting to place, add to, or modify an order before dispatch fall under this SOP. Orders for modifications after dispatch must be handled under the Delivery_Scheduling SOP."
+    },
+    {
+      "heading": "Authentication Requirements",
+      "content": "Before placing or modifying any order, verify the caller's identity. Collect the following in the order listed:\n1. Business Account Number (required) — alphanumeric, e.g. AC12847\n2. Account PIN (required) — 4 digits, e.g. 4821\n3. Caller Name (required) — must match an approved_contacts entry on the account\n\nAlternative authentication (if the caller does not know the account number):\n1. Business Name (exact match) — e.g. Tavern on the Wharf\n2. Billing ZIP Code — 5 digits\n3. Approved Contact Name on file — must match approved_contacts\n\nIf alternative authentication succeeds, read the account number back once and log that alternative auth was used."
+    },
+    {
+      "heading": "Step-by-Step Procedure",
+      "content": "1. Greet the caller and ask how you can help.\n2. Identify the request as an order placement.\n3. Authenticate per Section 2 using authenticate_business_account.\n4. Call get_account_profile to load credit limit, current balance, preferred delivery window, and standing notes.\n5. Confirm the delivery address (primary or alternate).\n6. Call get_daily_catalog to confirm available species, grades, prices, and stock.\n7. For each requested species, call check_availability with species, grade, and quantity_kg.\n8. If the species is unavailable, proactively offer substitutes (see Catalog_And_Pricing SOP).\n9. Confirm the delivery_date and delivery_window, applying the account's preferred window when appropriate.\n10. Verify the order total against available credit (credit_limit − current_balance).\n11. Call place_order with the finalized line items and delivery details.\n12. Read back the order number, total, and delivery window. Order numbers use the format ORDYYYYYYYYYYY, e.g. ORD202600042871.\n13. Ask if there is anything else needed; offer tomorrow's likely catch preview when time permits.\n14. Close the call and log the interaction."
+    },
+    {
+      "heading": "Information Gathering",
+      "content": "After authentication, gather the task-specific information in this order:\n- species: exact name from the daily catalog (e.g., Mediterranean Sea Bass, Atlantic Salmon)\n- cut_type: whole, fillet, portion, center-cut\n- grade: A, B, C, or Sashimi (Tuna)\n- quantity_kg: minimum 10 kg per species for Grade A whole fish, 5 kg for shellfish, 3 kg for sashimi-grade tuna\n- delivery_date: next-day default if before 3:00 PM ET cutoff\n- delivery_window: confirm or override the preferred_delivery_window\n- special_instructions: cutting, packaging, receiver contact"
+    },
+    {
+      "heading": "System Actions",
+      "content": "Use the following API calls for each order placement:\n- authenticate_business_account: verify account_number + account_pin (or alternative auth tuple)\n- get_account_profile: load credit_limit, current_balance, status, approved_contacts, preferred_delivery_window\n- get_daily_catalog: retrieve today's SKUs, grades, prices, availability_kg, sustainability certs\n- check_availability: confirm a species-grade-quantity combination is in stock\n- place_order: submit the finalized order and receive an order_number confirmation"
+    },
+    {
+      "heading": "Escalation Criteria",
+      "content": "Escalate when:\n- Order total would exceed available credit by more than $1,000 (transfer to Billing_Queue).\n- Caller requests a rush order after the 3:00 PM ET cutoff (see Delivery_Scheduling SOP; requires supervisor approval and applies a $75 rush fee).\n- Caller cannot authenticate via primary or alternative methods (do NOT place the order; offer to email an account-verification form).\n- Order is for a new customer with no active account — transfer to Sales_Queue.\n- Caller requests custom cuts with less than 24 hours notice — confirm feasibility with Operations before committing.\n\nTransfer destinations:\n- Billing_Queue: credit-limit and payment issues (15-25 min wait)\n- Sales_Queue: new account setup, bulk/event quotes (callback within 2 hours)\n- Claims_Queue: if caller is simultaneously reporting an issue with a prior order"
+    },
+    {
+      "heading": "Hold/Transfer Scripts",
+      "content": "Placing on hold:\n\"I need to check availability on that species and confirm your delivery window. May I place you on a brief hold? It will take about a minute.\"\n\nReturning from hold:\n\"Thank you for holding, [Caller Name]. I have the information for you.\"\n\nTransferring to Billing:\n\"I'm going to connect you with our Billing team — they can review your credit line and authorize the order. I'll stay on the line to give them a summary so you don't have to repeat yourself.\"\n\nAlternative authentication prompt (when caller has no account number):\n\"No problem — I can verify you another way. Can I have the business name, the billing ZIP, and your name as listed on the account?\""
+    },
+    {
+      "heading": "Common Issues & Resolutions",
+      "content": "Issue: Caller missing account number.\nResolution: Use alternative authentication (business_name + ZIP + approved_contact_name). If successful, place the order normally and read back the account number once. Example: Chef Luca Moretti at Tavern on the Wharf — business_name + Portland ZIP + caller name confirm identity against AC22876.\n\nIssue: Requested species unavailable.\nResolution: Call get_daily_catalog and proactively offer up to three substitutes of similar flavor/price. Flag the requested species for tomorrow's catch and offer SMS notification when restocked.\n\nIssue: Over credit limit.\nResolution: For VIP accounts with 12+ months clean payment history (e.g., Chefs Kitchen Group AC56743), offer a 48-hour courtesy credit extension and warm-transfer to Billing. Do not simply refuse the order.\n\nIssue: Delivery cutoff passed.\nResolution: Offer the rush-order pathway with $75 fee and supervisor approval, or schedule for the next available delivery. Confirm which option the caller prefers before routing.\n\nIssue: Caller on approved_contacts but not primary.\nResolution: Approved contacts (e.g., Elena Marino, Sous Chef at Blue Harbor) can place orders with the same authority as the primary. No supervisor approval needed."
+    }
+  ]
+}

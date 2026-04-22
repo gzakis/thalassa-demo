@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, do you handle multi-location accounts? We've got three restaurants.\n[Agent] Absolutely. Multi-location accounts are common for us. You can run one master billing account with separate delivery addresses per location, or keep each location as its own sub-account. Our team sets this up during onboarding.\n[Caller] And can I split a single order between two locations?\n[Agent] Yes, split deliveries within a single order are supported, as long as both destinations are in the same delivery route for that day.\n[Caller] Do we get one invoice or multiple?\n[Agent] Your choice. Group billing means one invoice per week covering all locations. Per-location billing means a separate invoice for each delivery address.\n[Caller] Thanks. That's all I needed.\n[Agent] My pleasure. Have a good day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

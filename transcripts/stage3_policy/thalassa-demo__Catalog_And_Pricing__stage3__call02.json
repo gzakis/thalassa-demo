@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Daily pricing for scallops and red mullet please.\n[Agent] Business account number, please?\n[Caller] AC33189.\n[Agent] Thank you. Running get_daily_catalog and get_market_price. Scallops Grade A, fifty-eight dollars per kilo, ninety kilos available from Nantucket, MSC certified. Red mullet Grade A, thirty-four dollars per kilo, sixty kilos available from the Aegean Sea, MSC certified. Pricing locks at time of order per our market price policy.\n[Caller] Good, thanks.\n[Agent] Anything else?\n[Caller] No.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

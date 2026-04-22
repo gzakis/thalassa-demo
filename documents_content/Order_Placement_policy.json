@@ -1,0 +1,43 @@
+{
+  "type": "policy",
+  "title": "Thalassa Seafoods — Order_Placement Policy",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "1. Policy Statement",
+      "content": "1.1 Thalassa Seafoods is committed to providing accurate, timely, and compliant processing of all wholesale orders from B2B buyers.\n1.2 This policy governs the acceptance, authentication, validation, and dispatch of all customer-initiated orders placed with Thalassa, whether through the buyer portal, by phone, or via an approved Thalassa sales representative.\n1.3 The purpose of this policy is to protect the cold-chain integrity of our product, safeguard customer credit, and ensure equitable treatment of all buyers."
+    },
+    {
+      "heading": "2. Scope & Applicability",
+      "content": "2.1 This policy applies to all wholesale orders for fresh, frozen, and IQF seafood from Thalassa Seafoods, including one-time, standing, event-driven, and rush orders.\n2.2 All contact center agents, sales representatives, automated ordering systems, and third-party ordering integrations must comply with this policy.\n2.3 Orders placed outside of this policy are subject to cancellation without notice."
+    },
+    {
+      "heading": "3. Definitions",
+      "content": "3.1 \"Order Cutoff\" — 3:00 PM Eastern Time on the business day prior to next-day delivery.\n3.2 \"Rush Order\" — any order placed after the standard cutoff requiring expedited routing; subject to a $75 rush fee.\n3.3 \"Approved Contact\" — a named individual on the account's approved_contacts list who is authorized to place orders of any size.\n3.4 \"Minimum Order\" — $200 per delivery stop, or the species-specific minimum quantity, whichever is greater.\n3.5 \"Market Price\" — the wholesale spot price set daily by Thalassa; locked at the moment of order placement."
+    },
+    {
+      "heading": "4. Business Rules & Procedures",
+      "content": "4.1 Minimum order value: $200.00 per delivery stop. Sub-minimum orders may be consolidated onto the next scheduled run in the same ZIP.\n4.2 Maximum single order: $25,000.00. Orders exceeding this threshold require supervisor approval and a 25% pre-order deposit for new accounts.\n4.3 Standard cutoff: 3:00 PM ET for next-day delivery. Orders placed after cutoff are Rush Orders.\n4.4 Rush order fee: $75.00 per order, waived when the rush is caused by a Thalassa operational issue.\n4.5 Grade A orders require 10 kg minimum per species; shellfish 5 kg minimum; sashimi-grade tuna 3 kg minimum.\n4.6 All orders must be validated against the buyer's available credit (credit_limit minus current_balance) prior to acceptance.\n4.7 Market prices lock at order placement. Prices do not change for the buyer between placement and delivery unless explicitly flagged."
+    },
+    {
+      "heading": "5. Compliance Requirements",
+      "content": "5.1 All orders must be entered only after successful authentication per Section 8.\n5.2 Orders are recorded with the agent ID, caller name, authentication method, and order number for audit purposes.\n5.3 Cold-chain handling for all orders must comply with HACCP and the Cold Chain Incident Protocol (March 15, 2026 revision).\n5.4 All sustainability certifications disclosed during order placement must be current and verifiable (MSC or ASC).\n5.5 Order records are retained for 2 years to support traceability and regulatory inquiries."
+    },
+    {
+      "heading": "6. Grace Periods & Exceptions",
+      "content": "6.1 Post-cutoff grace period: orders received up to 30 minutes after the 3:00 PM ET cutoff may be accepted at agent discretion without rush fee, subject to truck capacity.\n6.2 Courtesy credit extensions: buyers at credit limit with 12+ months clean payment history may receive a 48-hour extension for a single order, applied once per rolling 90-day period.\n6.3 New-account first-week: new accounts receive a 48-hour on-time payment grace period on their first three invoices.\n6.4 Weather exception: when weather prevents standard dispatch, all cutoffs shift accordingly and no rush fees are charged for the delay."
+    },
+    {
+      "heading": "7. Approval Thresholds",
+      "content": "7.1 Orders up to $2,500: agent may process without additional approval.\n7.2 Orders $2,500 to $10,000: agent may process if the account is within credit limit; supervisor notification if at 90%+ of limit.\n7.3 Orders over $10,000: supervisor verbal confirmation required before placement.\n7.4 Orders over $25,000: supervisor co-authorization required; 25% deposit required for new accounts.\n7.5 Rush orders over $5,000 in value: supervisor approval required regardless of fee.\n7.6 Courtesy credit extensions: agent may offer a 48-hour extension up to 20% over credit limit; Billing confirms."
+    },
+    {
+      "heading": "8. Data Privacy & Handling",
+      "content": "8.1 The account PIN must never be read aloud to the caller.\n8.2 Only the last 4 of any payment card may be displayed in call notes or on invoices.\n8.3 EIN last 4 may be used for authentication but never disclosed verbally to callers.\n8.4 Order confirmations sent via email or SMS must not include full payment card numbers.\n8.5 All customer PII is handled in accordance with Thalassa's Data Privacy Policy and applicable state regulations."
+    },
+    {
+      "heading": "9. Regulatory References",
+      "content": "9.1 FDA Food Safety Modernization Act (FSMA) — Sections 204 and 206\n9.2 HACCP (21 CFR 123) — Fish and Fishery Products regulations\n9.3 Marine Stewardship Council (MSC) chain-of-custody requirements\n9.4 Aquaculture Stewardship Council (ASC) chain-of-custody requirements\n9.5 PCI DSS v4.0 — Payment Card Industry Data Security Standard\n9.6 Thalassa Seafoods Company Policy Manual Section 2.1 — Order Acceptance"
+    }
+  ]
+}

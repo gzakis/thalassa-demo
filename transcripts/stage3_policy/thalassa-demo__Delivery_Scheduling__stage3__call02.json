@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Add special instructions to my standing delivery.\n[Agent] Business account number, please?\n[Caller] AC22876.\n[Agent] Account PIN?\n[Caller] 5608.\n[Agent] Identity verified. Tavern on the Wharf. What instructions should I add?\n[Caller] Gate code 4471 at the side entrance, main dock is blocked for construction until May.\n[Agent] Updated. Per our delivery-instructions policy the note is flagged for driver briefing and expires May thirty-first. Confirming Tavern on the Wharf, side entrance with gate code 4471, main dock blocked for construction. Correct?\n[Caller] Correct.\n[Agent] Saved. Anything else?\n[Caller] No.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

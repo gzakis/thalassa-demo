@@ -1,0 +1,39 @@
+{
+  "type": "sop",
+  "title": "Thalassa Seafoods — Catalog_And_Pricing Standard Operating Procedure",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "Purpose & Scope",
+      "content": "This procedure covers buyer inquiries about today's catalog — what species are fresh, what wholesale grades and prices are, and what sustainability certifications are available. It applies to pre-order exploration and substitution conversations. Once the buyer commits to an order, transition to the Order_Placement SOP."
+    },
+    {
+      "heading": "Authentication Requirements",
+      "content": "For pricing and availability disclosure, verify the caller is an active account:\n1. Business Account Number (required) — e.g. AC12847\n\nPIN is not required for read-only catalog questions; only account-number-level authentication is required to see wholesale pricing.\n\nIf the caller has no account, politely route to Sales_Queue for new-account setup. Do not quote wholesale pricing to unauthenticated callers."
+    },
+    {
+      "heading": "Step-by-Step Procedure",
+      "content": "1. Greet the caller and identify the nature of the request (what's fresh, pricing, sustainability).\n2. Authenticate per Section 2 using authenticate_business_account.\n3. Call get_daily_catalog to load today's SKUs, grades, prices per kg, and availability.\n4. Answer the caller's specific species question; quote price per kg and remaining availability.\n5. If the requested species is unavailable, proactively offer up to three substitutes sorted by: closest culinary match, similar price point, premium alternative.\n6. If the caller asks about sustainability or origin, call get_product_certifications for the relevant SKU(s).\n7. For market-sensitive pricing (sashimi tuna, scallops), call get_market_price to confirm the current locked spot price.\n8. Offer to text or email the catalog to the caller.\n9. If the caller wants to place an order, transition to Order_Placement SOP.\n10. Offer to flag a desired species for priority notification when restocked."
+    },
+    {
+      "heading": "Information Gathering",
+      "content": "Collect the following from the caller:\n- species: exact name as requested\n- grade: A, B, C, Sashimi — clarify if not specified\n- quantity_kg: not required for pricing questions but helpful for substitution (size of need)\n- delivery_date: if the caller is planning for a specific service\n- desired certifications: MSC, ASC, kosher, halal, if relevant"
+    },
+    {
+      "heading": "System Actions",
+      "content": "Use the following API calls:\n- get_daily_catalog: today's SKUs with species, grade, price_per_kg, availability_kg, origin, sustainability certifications\n- get_product_certifications: MSC, ASC, lot origins, harvest date, vessel or farm name for a given SKU\n- get_market_price: current locked wholesale price for market-priced species (tuna, scallops, premium flatfish)"
+    },
+    {
+      "heading": "Escalation Criteria",
+      "content": "Escalate when:\n- Caller requests bulk pricing for orders over $10,000 or event-sized quantities — transfer to Sales_Queue for a custom quote.\n- Caller asks for a species not in the catalog (rare domestic, live product, etc.) — transfer to Sales_Queue.\n- Caller asks for certification documentation beyond standard MSC/ASC certificates — transfer to Compliance via Sales_Queue.\n- Caller has no account — transfer to Sales_Queue for new account setup.\n\nTransfer destinations:\n- Sales_Queue: new accounts, custom quotes, specialty species (callback within 2 hours)"
+    },
+    {
+      "heading": "Hold/Transfer Scripts",
+      "content": "Checking availability:\n\"Let me pull up today's catalog for you. One moment.\"\n\nSubstitution offer:\n\"Unfortunately [species] is out today. I can offer you [sub 1] at [price] — same culinary match, [sub 2] at [price] as the closest texture equivalent, or [sub 3] at [price] as a premium alternative. Which would work for tonight?\"\n\nTransferring for new account:\n\"I see you're not yet set up with us. Let me connect you with our Sales team to get you onboarded — they can get you trading with us within a few days.\""
+    },
+    {
+      "heading": "Common Issues & Resolutions",
+      "content": "Issue: Species out of stock.\nResolution: Proactively offer three substitutes with price and culinary rationale. Example: Dover Sole (SKU1004) unavailable — offer Lemon Sole at $38/kg (same price), Petrale Sole at $39.50/kg (closest match), Turbot at $56/kg (premium). Flag Dover Sole as priority for tomorrow's catch and offer SMS when it arrives.\n\nIssue: No sustainability certificate available for a requested species.\nResolution: Check get_product_certifications. If MSC/ASC is not held on that SKU, explain what is on record (e.g., Best Aquaculture Practices) and offer a similar species with the desired cert.\n\nIssue: Caller has no account.\nResolution: Do not quote wholesale prices. Route to Sales_Queue with a summary of their species interest so Sales can follow up quickly.\n\nIssue: Market-priced species — caller wants to lock a price.\nResolution: Prices lock at order placement, not at quote. Call get_market_price, quote the current price, explain the lock-at-order rule, and offer to place the order on the call to secure the price."
+    }
+  ]
+}

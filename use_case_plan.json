@@ -1,0 +1,438 @@
+{
+  "customer_name": "Thalassa Seafoods",
+  "group_name": "thalassa-demo",
+  "domain": "generic",
+  "tagline": "From the sea to your kitchen, by sunrise.",
+  "business_summary": "Thalassa Seafoods is a Mediterranean wholesale seafood distributor supplying fresh fish and shellfish to restaurants, hotels, catering companies, cruise lines, fish markets, and institutional kitchens. Daily-catch model with market-based pricing and overnight delivery.",
+  "brand_colors": {
+    "primary": "#0b6ea8",
+    "secondary": "#0e3b5c",
+    "accent": "#19b3b3"
+  },
+  "use_cases": [
+    {
+      "name": "Order_Placement",
+      "description": "B2B buyer places a new wholesale order for next-day delivery, selecting species, grade, and quantity from today's catalog.",
+      "auth_entities": ["business_account_number", "account_pin", "caller_name"],
+      "task_entities": ["species", "cut_type", "grade", "quantity_kg", "delivery_date", "delivery_window"],
+      "api_calls": ["authenticate_business_account", "get_account_profile", "get_daily_catalog", "check_availability", "place_order"],
+      "common_failures": ["caller_missing_account_number", "requested_species_unavailable", "over_credit_limit", "delivery_cutoff_passed"]
+    },
+    {
+      "name": "Order_Tracking",
+      "description": "Buyer checks ETA, driver location, and temperature log for an in-transit order.",
+      "auth_entities": ["business_account_number", "order_number"],
+      "task_entities": ["order_number"],
+      "api_calls": ["get_order_status", "get_driver_eta", "get_temperature_log"],
+      "common_failures": ["delivery_running_late", "caller_no_order_number", "driver_off_route"]
+    },
+    {
+      "name": "Catalog_And_Pricing",
+      "description": "Buyer asks what's fresh today, wholesale pricing, and sustainability certifications for specific species.",
+      "auth_entities": ["business_account_number"],
+      "task_entities": ["species", "grade", "quantity_kg"],
+      "api_calls": ["get_daily_catalog", "get_product_certifications", "get_market_price"],
+      "common_failures": ["species_out_of_stock", "no_sustainability_cert_available", "caller_no_account"]
+    },
+    {
+      "name": "Claims_And_Complaints",
+      "description": "Buyer files a claim for a spoiled, wrong, short, or damaged delivery. Transfers to Claims queue when needed.",
+      "auth_entities": ["business_account_number", "order_number"],
+      "task_entities": ["issue_type", "quantity_affected_kg", "product_affected", "photo_evidence"],
+      "api_calls": ["lookup_recent_deliveries", "file_claim", "issue_credit_note"],
+      "common_failures": ["caller_outside_claims_window", "caller_no_photo_evidence", "mid_service_emergency"]
+    },
+    {
+      "name": "Account_And_Billing",
+      "description": "Buyer checks credit limit, invoice status, payment history, or disputes a charge. May transfer to Billing queue.",
+      "auth_entities": ["business_account_number", "account_pin", "ein_last_4"],
+      "task_entities": ["invoice_number", "amount", "dispute_reason"],
+      "api_calls": ["authenticate_business_account", "get_credit_limit", "get_invoice_status", "get_payment_history"],
+      "common_failures": ["caller_at_credit_limit", "invoice_dispute_requires_manager", "past_due_invoice"]
+    },
+    {
+      "name": "Delivery_Scheduling",
+      "description": "Buyer modifies delivery window, adds special instructions, or requests a rush order outside normal delivery schedule.",
+      "auth_entities": ["business_account_number", "account_pin"],
+      "task_entities": ["new_delivery_date", "delivery_window", "special_instructions", "rush_order_justification"],
+      "api_calls": ["get_delivery_schedule", "modify_delivery_window", "request_rush_order"],
+      "common_failures": ["no_available_slot", "rush_order_needs_approval", "weekend_reschedule_not_saved"]
+    }
+  ],
+  "stage_progression": {
+    "Order_Placement": {
+      "stage3_edge_case": "Chef Luca Moretti from Tavern on the Wharf calls to place a rush order for Friday service. He doesn't know the account number because the owner set up the account. The rigid agent blocks him on account number and says to call back when he has it.",
+      "stage4_resolution": "Same call — agent uses alternative authentication: restaurant business name + ZIP code + caller's name on file (Luca Moretti listed as approved ordering contact). Places the order smoothly and proactively confirms delivery window."
+    },
+    "Order_Tracking": {
+      "stage3_edge_case": "Blue Harbor Restaurant's delivery is 35 minutes behind schedule. Dinner service starts at 5:30 PM and the sea bass is the feature of tonight's menu. The rigid agent gives a generic 'driver will be there as soon as possible' and offers no action.",
+      "stage4_resolution": "Agent detects urgency from the caller's tone, pulls real-time GPS for driver, gives precise 18-minute ETA, proactively offers a partial expedited hand-delivery of the sea bass boxes only, and apologizes with a 5% credit for the delay."
+    },
+    "Catalog_And_Pricing": {
+      "stage3_edge_case": "Chef Marco Dimitriou wants 8kg of Dover Sole for tonight's special. Dover Sole is out of stock today. The rigid agent says 'unfortunately Dover Sole is unavailable, is there anything else?' and ends the call.",
+      "stage4_resolution": "Agent proactively suggests three culinary substitutes learned from past calls (Lemon Sole at same price, Petrale Sole as closest match, Turbot as premium alternative), flags Dover Sole as priority for tomorrow's catch, and offers to text Marco as soon as it comes in."
+    },
+    "Claims_And_Complaints": {
+      "stage3_edge_case": "Chef Antoine Dubois at Palmera Resort Kitchens calls at 6:45 PM Saturday — the octopus just arrived spoiled and there are 120 covers for dinner. The rigid agent says 'I'll transfer you to our Claims team, the wait is approximately 30 minutes.'",
+      "stage4_resolution": "Agent recognizes the mid-service emergency, immediately issues an on-the-spot credit for the spoiled product without waiting for Claims review, dispatches an emergency replacement from the nearest active delivery route (ETA 40 min), offers to loop in the ops manager via text, and proactively files the formal claim in the background."
+    },
+    "Account_And_Billing": {
+      "stage3_edge_case": "Rachel Stern from Chef's Kitchen Group needs to place an urgent $8,500 order for a private event tomorrow, but her account is already at its $65,000 credit limit. The rigid agent says 'your order cannot be placed until the balance is paid down; please contact Billing.'",
+      "stage4_resolution": "Agent offers a 48-hour courtesy credit extension (learned pattern for VIP customers with perfect payment history), confirms the arrangement with Rachel, warmly transfers to Billing with full context so Rachel doesn't have to repeat herself, and confirms the order will be processed once Billing approves."
+    },
+    "Delivery_Scheduling": {
+      "stage3_edge_case": "Jennifer Walsh from Wanderlust Catering rescheduled her weekend delivery online last Thursday, but the change didn't save. She's calling Monday discovering no Friday delivery is scheduled. The rigid agent says 'the next available delivery slot is Tuesday.'",
+      "stage4_resolution": "Agent offers a split-delivery workaround (learned from past peer calls): half the order Friday from a nearby route already heading to her ZIP, second half Saturday on the regular truck. Also proactively flags the reschedule-save bug to ops and confirms no rush fee will apply."
+    }
+  },
+  "faq_topics": [
+    "Minimum_Order_Requirements",
+    "Catalog_Access_Methods",
+    "Seasonal_Availability",
+    "Specialty_Requests",
+    "Emergency_Orders",
+    "Delivery_Areas_And_Schedules",
+    "Holiday_Schedule",
+    "Driver_Contact_Protocol",
+    "Cold_Chain_Protocol",
+    "Multi_Location_Accounts",
+    "Product_Freshness_Standards",
+    "Sustainability_And_Sourcing",
+    "HACCP_Documentation",
+    "Traceability_Records",
+    "Spoilage_Protocol",
+    "Payment_Terms_And_Credit",
+    "Invoice_And_Billing_Cycle",
+    "Account_Setup_For_New_Businesses",
+    "Cash_vs_Credit_Accounts",
+    "Claims_Process_And_Window"
+  ],
+  "glossary": {
+    "HACCP": "Hazard Analysis and Critical Control Points — the food-safety framework Thalassa follows end-to-end, from dock to doorstep.",
+    "Cold_Chain": "The unbroken refrigerated transport and storage chain that keeps fish between 0C and 2C from harvest to delivery. Temperature is logged every 15 minutes.",
+    "MSC_Certification": "Marine Stewardship Council certification — verifies a species was caught using sustainable, wild-capture methods.",
+    "ASC_Certification": "Aquaculture Stewardship Council certification — verifies responsibly farmed species.",
+    "Grade_A": "Top grade — firm flesh, bright eyes, red gills, zero off-odor. Day-boat catch, premium restaurants.",
+    "Grade_B": "Standard commercial grade — still fresh, slightly less pristine than Grade A. Most restaurants order this tier.",
+    "Grade_C": "Economy grade, suitable for processing, breading, or institutional use (hotels, cruise buffets).",
+    "Fillet_vs_Whole": "Fillet = deboned side cuts, ready-to-cook. Whole = intact fish, often preferred for presentation and freshness verification.",
+    "Market_Price": "Wholesale spot price set daily by Thalassa based on dock prices, availability, and demand. Locked when the order is placed.",
+    "Case_Weight": "Standard shipping unit. A typical fish case is 10kg, packed in crushed ice in an insulated box.",
+    "Day_Boat_Catch": "Fish caught the same morning and processed the same day — premium freshness, limited supply.",
+    "IQF": "Individually Quick Frozen — flash-frozen at -40C within hours of harvest. Used for extending shelf life without sacrificing texture."
+  },
+  "seed_entities": {
+    "accounts": [
+      {
+        "account_number": "AC12847",
+        "business_name": "Blue Harbor Restaurant",
+        "business_type": "Fine Dining Restaurant",
+        "primary_contact": "Marco Dimitriou",
+        "contact_title": "Executive Chef",
+        "email": "marco@blueharbor.example",
+        "phone_number": "2125550184",
+        "billing_address": "12 Pier Avenue, Boston, MA 02110",
+        "delivery_address": "12 Pier Avenue (rear loading dock), Boston, MA 02110",
+        "account_pin": "4821",
+        "ein_last_4": "7742",
+        "credit_limit": 15000,
+        "current_balance": 8450,
+        "status": "Active",
+        "account_opened": "2021-05-14",
+        "approved_contacts": ["Marco Dimitriou", "Elena Marino (Sous Chef)"],
+        "preferred_delivery_window": "0500-0700",
+        "standing_order_notes": "Monday and Thursday deliveries. Always whole fish when possible."
+      },
+      {
+        "account_number": "AC44521",
+        "business_name": "The Golden Olive Hotel",
+        "business_type": "Hotel & Conference Center",
+        "primary_contact": "Sofia Papadaki",
+        "contact_title": "F&B Director",
+        "email": "sofia.papadaki@goldenolive.example",
+        "phone_number": "2125550267",
+        "billing_address": "500 Harborview Drive, Miami, FL 33131",
+        "delivery_address": "500 Harborview Drive (service entrance B), Miami, FL 33131",
+        "account_pin": "6193",
+        "ein_last_4": "3318",
+        "credit_limit": 45000,
+        "current_balance": 22800,
+        "status": "Active",
+        "account_opened": "2019-09-03",
+        "approved_contacts": ["Sofia Papadaki", "Ricardo Alvarez (Exec Chef)", "Maya Chen (Banquet Chef)"],
+        "preferred_delivery_window": "0400-0600",
+        "standing_order_notes": "Daily delivery except Sunday. Splits between main kitchen and banquet kitchen."
+      },
+      {
+        "account_number": "AC78234",
+        "business_name": "Marina Bay Catering",
+        "business_type": "Catering Company",
+        "primary_contact": "James OBrien",
+        "contact_title": "Owner",
+        "email": "james@marinabaycatering.example",
+        "phone_number": "2125550341",
+        "billing_address": "88 Warehouse Road, San Francisco, CA 94107",
+        "delivery_address": "88 Warehouse Road (dock 3), San Francisco, CA 94107",
+        "account_pin": "2054",
+        "ein_last_4": "9942",
+        "credit_limit": 22000,
+        "current_balance": 6120,
+        "status": "Active",
+        "account_opened": "2020-02-19",
+        "approved_contacts": ["James OBrien", "Linda Park (Kitchen Manager)"],
+        "preferred_delivery_window": "0600-0800",
+        "standing_order_notes": "Irregular schedule, event-driven. Advance notice required for weekend events."
+      },
+      {
+        "account_number": "AC33189",
+        "business_name": "Portside Fish Market",
+        "business_type": "Retail Fish Market",
+        "primary_contact": "Elena Rossi",
+        "contact_title": "Store Manager",
+        "email": "elena@portsidemarket.example",
+        "phone_number": "2125550412",
+        "billing_address": "22 Bayfront Street, Seattle, WA 98101",
+        "delivery_address": "22 Bayfront Street (front loading), Seattle, WA 98101",
+        "account_pin": "7731",
+        "ein_last_4": "1085",
+        "credit_limit": 8500,
+        "current_balance": 2210,
+        "status": "Active",
+        "account_opened": "2022-11-08",
+        "approved_contacts": ["Elena Rossi", "Carlos Nguyen (Assistant Manager)"],
+        "preferred_delivery_window": "0300-0500",
+        "standing_order_notes": "Tuesday/Friday deliveries. Retail-grade whole fish preferred."
+      },
+      {
+        "account_number": "AC90012",
+        "business_name": "Azure Cruise Lines",
+        "business_type": "Cruise Line Provisioning",
+        "primary_contact": "David Kim",
+        "contact_title": "Procurement Manager",
+        "email": "d.kim@azurecruise.example",
+        "phone_number": "2125550523",
+        "billing_address": "1 Port Plaza, Fort Lauderdale, FL 33316",
+        "delivery_address": "Port Everglades Terminal 18, Fort Lauderdale, FL 33316",
+        "account_pin": "9047",
+        "ein_last_4": "5560",
+        "credit_limit": 120000,
+        "current_balance": 58300,
+        "status": "Active",
+        "account_opened": "2018-06-21",
+        "approved_contacts": ["David Kim", "Captain Yuri Kovac (Provisioning Officer)"],
+        "preferred_delivery_window": "0200-0500",
+        "standing_order_notes": "Per-sailing bulk deliveries. Sailing schedule driven. IQF preferred for longer voyages."
+      },
+      {
+        "account_number": "AC56743",
+        "business_name": "Chefs Kitchen Group",
+        "business_type": "Multi-Restaurant Group",
+        "primary_contact": "Rachel Stern",
+        "contact_title": "CEO",
+        "email": "rachel@chefskitchengroup.example",
+        "phone_number": "2125550638",
+        "billing_address": "400 Corporate Drive, Chicago, IL 60611",
+        "delivery_address": "MULTIPLE LOCATIONS - see location_map",
+        "account_pin": "3376",
+        "ein_last_4": "4471",
+        "credit_limit": 65000,
+        "current_balance": 65000,
+        "status": "At Credit Limit",
+        "account_opened": "2020-07-11",
+        "approved_contacts": ["Rachel Stern", "Marcus Webb (COO)", "Julia Rivera (Head of Procurement)"],
+        "preferred_delivery_window": "0400-0700",
+        "standing_order_notes": "Splits across 6 restaurant locations. Group billing. Consistent monthly volume.",
+        "location_map": {
+          "Chicago Downtown": "400 N Wabash, Chicago, IL 60611",
+          "Lincoln Park": "2100 Halsted St, Chicago, IL 60614",
+          "West Loop": "850 W Randolph St, Chicago, IL 60607"
+        }
+      },
+      {
+        "account_number": "AC22876",
+        "business_name": "Tavern on the Wharf",
+        "business_type": "Casual Dining Restaurant",
+        "primary_contact": "Luca Moretti",
+        "contact_title": "Executive Chef",
+        "email": "luca@tavernonthewharf.example",
+        "phone_number": "2125550745",
+        "billing_address": "45 Wharf Street, Portland, ME 04101",
+        "delivery_address": "45 Wharf Street (side entrance), Portland, ME 04101",
+        "account_pin": "5608",
+        "ein_last_4": "2209",
+        "credit_limit": 10000,
+        "current_balance": 3350,
+        "status": "Active",
+        "account_opened": "2022-04-02",
+        "approved_contacts": ["Luca Moretti", "Derek Chang (Owner)"],
+        "preferred_delivery_window": "0500-0700",
+        "standing_order_notes": "Owner Derek Chang set up the account. Chef Luca places most orders. Both are approved contacts."
+      },
+      {
+        "account_number": "AC67543",
+        "business_name": "Coastal Seafood Market",
+        "business_type": "Retail Fish Market",
+        "primary_contact": "Priya Patel",
+        "contact_title": "Store Manager",
+        "email": "priya@coastalseafood.example",
+        "phone_number": "2125550852",
+        "billing_address": "77 Ocean Boulevard, San Diego, CA 92101",
+        "delivery_address": "77 Ocean Boulevard (loading bay 2), San Diego, CA 92101",
+        "account_pin": "8195",
+        "ein_last_4": "6683",
+        "credit_limit": 12000,
+        "current_balance": 4820,
+        "status": "Active",
+        "account_opened": "2021-10-17",
+        "approved_contacts": ["Priya Patel", "Robert Okafor (Owner)"],
+        "preferred_delivery_window": "0400-0600",
+        "standing_order_notes": "Wednesday and Saturday deliveries. Mixed retail and wholesale to small restaurants."
+      },
+      {
+        "account_number": "AC38901",
+        "business_name": "Palmera Resort Kitchens",
+        "business_type": "Luxury Resort",
+        "primary_contact": "Antoine Dubois",
+        "contact_title": "Executive Chef",
+        "email": "a.dubois@palmeraresort.example",
+        "phone_number": "2125550971",
+        "billing_address": "1 Resort Drive, Key West, FL 33040",
+        "delivery_address": "1 Resort Drive (receiving dock), Key West, FL 33040",
+        "account_pin": "4462",
+        "ein_last_4": "8877",
+        "credit_limit": 38000,
+        "current_balance": 11200,
+        "status": "Active (New - 30 days)",
+        "account_opened": "2026-03-22",
+        "approved_contacts": ["Antoine Dubois", "Carmen Ortiz (Sous Chef)"],
+        "preferred_delivery_window": "0400-0600",
+        "standing_order_notes": "New account. Tuesday/Friday deliveries. Mediterranean menu focus."
+      },
+      {
+        "account_number": "AC51204",
+        "business_name": "Wanderlust Catering Co",
+        "business_type": "Event Catering Company",
+        "primary_contact": "Jennifer Walsh",
+        "contact_title": "Owner",
+        "email": "jen@wanderlustcatering.example",
+        "phone_number": "2125551088",
+        "billing_address": "300 Prep Kitchen Lane, Austin, TX 78701",
+        "delivery_address": "300 Prep Kitchen Lane, Austin, TX 78701",
+        "account_pin": "7714",
+        "ein_last_4": "3358",
+        "credit_limit": 18000,
+        "current_balance": 5890,
+        "status": "Past Due 15 days",
+        "account_opened": "2022-08-30",
+        "approved_contacts": ["Jennifer Walsh", "Kevin Brooks (Ops Lead)"],
+        "preferred_delivery_window": "0700-0900",
+        "standing_order_notes": "Event-driven. Variable volume. 15 days past due on Invoice INV20268214."
+      }
+    ],
+    "products": [
+      {"sku": "SKU1001", "species": "Mediterranean Sea Bass", "grade": "A", "price_per_kg": 24.50, "availability_kg": 180, "origin": "Greek Waters", "sustainability": "MSC"},
+      {"sku": "SKU1002", "species": "Mediterranean Sea Bass", "grade": "B", "price_per_kg": 18.00, "availability_kg": 340, "origin": "Greek Waters", "sustainability": "MSC"},
+      {"sku": "SKU1003", "species": "Atlantic Salmon", "grade": "A", "price_per_kg": 19.75, "availability_kg": 520, "origin": "Scottish Highlands Farm", "sustainability": "ASC"},
+      {"sku": "SKU1004", "species": "Dover Sole", "grade": "A", "price_per_kg": 42.00, "availability_kg": 0, "origin": "North Sea", "sustainability": "MSC", "restock_eta": "Tomorrow AM catch"},
+      {"sku": "SKU1005", "species": "Lemon Sole", "grade": "A", "price_per_kg": 38.00, "availability_kg": 95, "origin": "Irish Coast", "sustainability": "MSC"},
+      {"sku": "SKU1006", "species": "Petrale Sole", "grade": "A", "price_per_kg": 39.50, "availability_kg": 62, "origin": "Pacific NW", "sustainability": "MSC"},
+      {"sku": "SKU1007", "species": "Turbot", "grade": "A", "price_per_kg": 56.00, "availability_kg": 48, "origin": "Basque Coast", "sustainability": "MSC"},
+      {"sku": "SKU1008", "species": "Octopus", "grade": "A", "price_per_kg": 32.50, "availability_kg": 140, "origin": "Portuguese Coast", "sustainability": "MSC"},
+      {"sku": "SKU1009", "species": "Yellowfin Tuna", "grade": "Sashimi", "price_per_kg": 68.00, "availability_kg": 85, "origin": "Indian Ocean", "sustainability": "MSC"},
+      {"sku": "SKU1010", "species": "Branzino", "grade": "A", "price_per_kg": 28.00, "availability_kg": 210, "origin": "Italian Farms", "sustainability": "ASC"},
+      {"sku": "SKU1011", "species": "Gilthead Bream", "grade": "A", "price_per_kg": 22.00, "availability_kg": 275, "origin": "Greek Waters", "sustainability": "ASC"},
+      {"sku": "SKU1012", "species": "Red Mullet", "grade": "A", "price_per_kg": 34.00, "availability_kg": 60, "origin": "Aegean Sea", "sustainability": "MSC"},
+      {"sku": "SKU1013", "species": "Mediterranean Mussels", "grade": "A", "price_per_kg": 9.50, "availability_kg": 1200, "origin": "Spanish Coast", "sustainability": "ASC"},
+      {"sku": "SKU1014", "species": "Scallops", "grade": "A", "price_per_kg": 58.00, "availability_kg": 90, "origin": "Nantucket", "sustainability": "MSC"}
+    ],
+    "active_orders": [
+      {
+        "order_number": "ORD202600042871",
+        "account_number": "AC12847",
+        "status": "Out for Delivery",
+        "scheduled_delivery": "2026-04-22T05:30:00",
+        "current_eta_minutes": 18,
+        "items": [
+          {"sku": "SKU1001", "species": "Mediterranean Sea Bass", "quantity_kg": 12, "grade": "A", "line_total": 294.00},
+          {"sku": "SKU1013", "species": "Mediterranean Mussels", "quantity_kg": 20, "grade": "A", "line_total": 190.00}
+        ],
+        "order_total": 484.00,
+        "driver_id": "DRV12",
+        "driver_name": "Tomas Rinaldi",
+        "truck_id": "TRK47",
+        "temperature_log_avg_c": 0.8
+      },
+      {
+        "order_number": "ORD202600042872",
+        "account_number": "AC44521",
+        "status": "Delivered",
+        "scheduled_delivery": "2026-04-22T04:45:00",
+        "actual_delivery": "2026-04-22T04:41:00",
+        "items": [
+          {"sku": "SKU1003", "species": "Atlantic Salmon", "quantity_kg": 40, "grade": "A", "line_total": 790.00},
+          {"sku": "SKU1014", "species": "Scallops", "quantity_kg": 15, "grade": "A", "line_total": 870.00}
+        ],
+        "order_total": 1660.00,
+        "driver_id": "DRV07",
+        "driver_name": "Anya Kowalski",
+        "truck_id": "TRK23",
+        "temperature_log_avg_c": 1.2
+      },
+      {
+        "order_number": "ORD202600042873",
+        "account_number": "AC38901",
+        "status": "Delivered",
+        "scheduled_delivery": "2026-04-22T05:00:00",
+        "actual_delivery": "2026-04-22T05:12:00",
+        "items": [
+          {"sku": "SKU1008", "species": "Octopus", "quantity_kg": 22, "grade": "A", "line_total": 715.00}
+        ],
+        "order_total": 715.00,
+        "driver_id": "DRV15",
+        "driver_name": "Raj Chatterjee",
+        "truck_id": "TRK31",
+        "temperature_log_avg_c": 3.8,
+        "quality_flag": "TEMPERATURE_EXCURSION",
+        "quality_flag_note": "Truck refrigeration unit failed between 03:20 and 04:55. Product potentially spoiled."
+      }
+    ],
+    "invoices": [
+      {"invoice_number": "INV20268201", "account_number": "AC12847", "amount": 2840.50, "status": "Paid", "due_date": "2026-04-15", "paid_date": "2026-04-10"},
+      {"invoice_number": "INV20268214", "account_number": "AC51204", "amount": 5890.00, "status": "Past Due", "due_date": "2026-04-07", "days_past_due": 15},
+      {"invoice_number": "INV20268227", "account_number": "AC56743", "amount": 12480.00, "status": "Open", "due_date": "2026-04-30"},
+      {"invoice_number": "INV20268233", "account_number": "AC44521", "amount": 8220.00, "status": "Open", "due_date": "2026-04-28"}
+    ],
+    "driver_roster": [
+      {"driver_id": "DRV07", "name": "Anya Kowalski", "truck_id": "TRK23", "shift": "night", "current_location": "Miami FL", "route": "FL-East"},
+      {"driver_id": "DRV12", "name": "Tomas Rinaldi", "truck_id": "TRK47", "shift": "night", "current_location": "Boston MA", "route": "MA-Metro"},
+      {"driver_id": "DRV15", "name": "Raj Chatterjee", "truck_id": "TRK31", "shift": "night", "current_location": "Key West FL", "route": "FL-South"},
+      {"driver_id": "DRV22", "name": "Samira Haddad", "truck_id": "TRK19", "shift": "night", "current_location": "Portland ME", "route": "ME-Coast"}
+    ],
+    "queues": {
+      "Customer_Support_Queue": "General inquiries overflow — 10-15 min wait",
+      "Claims_Queue": "Delivery issues, spoilage, short shipments — 20-30 min wait",
+      "Billing_Queue": "Payment disputes, credit limit reviews, invoice questions — 15-25 min wait",
+      "Sales_Queue": "New account setup, custom quotes, bulk event pricing — callback within 2 hours"
+    }
+  },
+  "misc_documents": [
+    {
+      "filename": "Seasonal_Availability_Bulletin_April_2026",
+      "type": "memo",
+      "title": "Spring Catch Bulletin — April 2026",
+      "summary": "Internal bulletin updating reps on April species availability, Dover Sole restock timing, pricing shifts."
+    },
+    {
+      "filename": "Cold_Chain_Incident_Protocol_Update",
+      "type": "memo",
+      "title": "Cold Chain Incident Protocol — Revised March 15, 2026",
+      "summary": "Updated protocol for handling temperature-excursion incidents including on-the-spot credit authority for mid-service emergencies."
+    },
+    {
+      "filename": "New_Customer_Welcome_Kit",
+      "type": "memo",
+      "title": "Welcome to Thalassa Seafoods — New Customer Guide",
+      "summary": "Customer-facing onboarding guide sent to new accounts covering ordering hours, delivery windows, and claims process."
+    }
+  ]
+}

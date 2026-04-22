@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, I'm opening a new bistro and wondering what your minimum order is.\n[Agent] Great question. Our minimum wholesale order is two hundred dollars per delivery, which typically works out to around ten to twelve kilos of fish depending on the species and grade you choose.\n[Caller] Okay, and is there a minimum for holiday orders or is it the same?\n[Agent] The same two-hundred-dollar minimum applies year-round. For holidays like Christmas Eve or Greek Orthodox Easter we do recommend placing orders at least seventy-two hours in advance because availability tightens.\n[Caller] Got it. What about ordering cutoff for next-day delivery?\n[Agent] Our daily cutoff is four PM local time. Orders placed before four PM ship overnight and arrive the next morning between your preferred delivery window.\n[Caller] Perfect, thanks so much.\n[Agent] You're welcome. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

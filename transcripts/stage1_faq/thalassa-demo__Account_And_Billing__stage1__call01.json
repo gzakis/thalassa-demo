@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, what payment terms do you offer?\n[Agent] For approved credit accounts we offer net-fifteen and net-thirty terms. New accounts typically start on cash or credit card for the first sixty days before becoming eligible for terms.\n[Caller] And when do you send invoices?\n[Agent] Invoices generate on the day of delivery and are emailed to the billing contact on file. A weekly statement also goes out every Monday summarizing open balances.\n[Caller] Do you take credit cards?\n[Agent] Yes. We accept Visa, Mastercard, American Express, and ACH. Credit card payments over two thousand dollars carry a small processing fee, which your rep can walk you through.\n[Caller] Great, thanks.\n[Agent] My pleasure. Have a good day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

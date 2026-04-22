@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa Seafoods, how can I help?\n[Caller] Filing a claim for a short delivery. Account AC44521, order ORD202600042872. I ordered forty kilos of salmon but only thirty-seven came in.\n[Agent] Pulling up the order. Yes I see forty kilos on the order. Running file_claim for three kilos short. Claim ID CLM2026002. Credit of fifty-nine dollars twenty-five cents issued.\n[Caller] Should I email photos of the boxes?\n[Agent] Sure if you want. The claim's already in though.\n[Caller] Great, thanks.\n[Agent] Anything else?\n[Caller] No.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

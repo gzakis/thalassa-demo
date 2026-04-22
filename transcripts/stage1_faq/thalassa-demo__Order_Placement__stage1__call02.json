@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, quick question. Do you accept specialty requests, like a specific cut or a whole fish under a certain size?\n[Agent] Absolutely. We handle specialty requests every day. You can ask for specific grades, fillet versus whole, or even size ranges like sea bass under one kilo. Just note specialty requests sometimes require forty-eight hours of lead time depending on dock supply.\n[Caller] And can I order Grade A and Grade B on the same order?\n[Agent] Yes, you can mix grades freely in a single order. Grade A is our top tier, Grade B is the standard commercial tier most restaurants use, and Grade C is economy grade for institutional kitchens.\n[Caller] Okay, that helps. Last thing, do you do emergency same-day orders?\n[Agent] Emergency same-day orders are possible within our delivery radius but require approval from our operations team and typically carry a rush fee. That's handled by our sales team.\n[Caller] Thanks, that covers it.\n[Agent] My pleasure. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

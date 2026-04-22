@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa, how can I help?\n[Caller] I need the ETA on order ORD202600042871.\n[Agent] One moment. Pulling get_order_status and get_driver_eta. Your order is out for delivery with driver Tomas Rinaldi in truck TRK47. Current ETA is eighteen minutes. Temperature log shows an average of zero point eight Celsius, well in spec.\n[Caller] Great. Order total?\n[Agent] Four hundred eighty-four dollars. Twelve kilos of Mediterranean sea bass Grade A and twenty kilos of mussels.\n[Caller] Perfect.\n[Agent] Anything else?\n[Caller] Nope.\n[Agent] Have a good one.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

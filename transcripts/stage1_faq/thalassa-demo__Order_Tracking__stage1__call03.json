@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, I need to check the ETA on my delivery this morning. Order ORD202600042871.\n[Agent] I hear you, and I wish I could pull that up. Right now I don't have access to our order tracking or driver GPS systems, so I can't give you a live ETA. I can share general information about our delivery windows if that helps.\n[Caller] No, I need the actual ETA. My kitchen is waiting.\n[Agent] I completely understand the urgency. Let me transfer you to our Customer Support queue so someone with system access can give you a real-time status. I'm sorry for the delay.\n[Caller] Fine, transfer me.\n[Agent] Transferring you now. Thank you for your patience.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "No access to order tracking or driver GPS systems",
+  "transfer_point": "Customer_Support_Queue"
+}

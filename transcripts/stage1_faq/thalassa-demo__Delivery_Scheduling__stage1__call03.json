@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, I need to move my Thursday delivery to Friday this week.\n[Agent] I completely understand. Unfortunately I don't have access to the delivery scheduling system or your account, so I can't make the change here. I can explain the general policy, but the actual reschedule has to go through our customer support team.\n[Caller] Well that's inconvenient.\n[Agent] I know, and I apologize. Let me transfer you to Customer Support so the change gets made properly on your account.\n[Caller] Okay, go ahead.\n[Agent] Transferring you now. Thank you for your patience.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "No access to delivery scheduling system",
+  "transfer_point": "Customer_Support_Queue"
+}

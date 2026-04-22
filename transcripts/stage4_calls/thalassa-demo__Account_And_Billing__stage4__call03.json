@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help?\n[Caller] Hi, it's David at Azure Cruise Lines. Need to reconcile a few invoices.\n[Agent] Hi David. AC90012, PIN 9047, EIN last four 5560?\n[Caller] Yes, all three.\n[Agent] Verified. What are we looking at?\n[Caller] I'm trying to match invoices to sailings. Last three invoices, dates, amounts, which vessel they were for.\n[Agent] Sure. Let me pull. February twenty-eight, twenty-two thousand four hundred, vessel MS Celeste. March fifteen, eighteen thousand nine hundred, MS Azure Horizon. April second, twenty-seven thousand two hundred, MS Celeste again. Want me to email the full per-sailing breakdown with line items?\n[Caller] Yes, that'd be perfect.\n[Agent] Sending to d.kim@azurecruise.example right now with per-vessel line items and origin certificates. Anything else, David?\n[Caller] That's it. Thanks.\n[Agent] Smooth sailing.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

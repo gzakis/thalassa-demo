@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, what's your spoilage protocol? I want to brief my receiving team.\n[Agent] Great. On arrival your receiver should inspect each case for temperature, smell, clarity of eyes on whole fish, and firmness. If anything looks off, the driver stays on site while you call our claims line. We'll authorize hold or refusal of the case before the truck leaves.\n[Caller] What do you need from us for evidence?\n[Agent] Photos of the case, the product, and the temperature log sticker on the box. Also jot down the driver name and truck ID. Upload it all to the portal within twenty-four hours.\n[Caller] And who authorizes the credit?\n[Agent] Our claims team reviews evidence and issues credit. For mid-service emergencies we have an expedited path, but that requires our claims team to assess.\n[Caller] Thanks, very clear.\n[Agent] You're welcome. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

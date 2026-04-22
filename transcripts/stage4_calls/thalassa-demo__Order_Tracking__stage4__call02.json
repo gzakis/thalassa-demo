@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help?\n[Caller] Hi, David from Azure Cruise Lines. Tracking a provisioning order for this week's sailing.\n[Agent] Hi David. Account AC90012?\n[Caller] Yes, PIN 9047.\n[Agent] Got it. Which order are we checking?\n[Caller] ORD202600042911, the tuna and branzino drop.\n[Agent] Let me pull that up. Status is Scheduled for tomorrow zero-two-hundred to zero-five-hundred, Port Everglades Terminal 18. Driver assigned is Anya Kowalski, truck TRK23. IQF packaging confirmed for the tuna, that's important for your voyage window.\n[Caller] Perfect. Any concerns on the temperature on that kind of bulk?\n[Agent] Great question. For bulk IQF we pre-stage in a sub-zero reefer and Anya's truck logs every fifteen minutes same as any other run. I'll also have ops copy you on the temp log within two hours of delivery so you have it for your quality records.\n[Caller] That works.\n[Agent] Anything else, David?\n[Caller] No, all set.\n[Agent] Safe sailing.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

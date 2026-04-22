@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, what sustainability certifications do you carry?\n[Agent] We carry both MSC and ASC certifications across most of our catalog. MSC, the Marine Stewardship Council, covers sustainable wild-capture species. ASC, the Aquaculture Stewardship Council, covers responsibly farmed species like our Scottish salmon and Italian branzino.\n[Caller] And do you have traceability documents I can give my customers?\n[Agent] Yes. Every case ships with a traceability tag, and full HACCP documentation and origin records are available through the customer portal within twenty-four hours of each delivery.\n[Caller] What's HACCP again, for my team?\n[Agent] HACCP stands for Hazard Analysis and Critical Control Points. It's the food-safety framework we follow end to end, from dock to doorstep.\n[Caller] Perfect, thank you.\n[Agent] You're welcome. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help?\n[Caller] Hi, I want to place an order for tomorrow delivery.\n[Agent] Sure, what's your account number?\n[Caller] AC44521.\n[Agent] Okay I have The Golden Olive Hotel pulled up. What would you like to order?\n[Caller] Forty kilos of Atlantic salmon Grade A and fifteen kilos of scallops.\n[Agent] Atlantic salmon Grade A at nineteen seventy-five per kilo, and scallops Grade A at fifty-eight per kilo. Running place_order now. Order ORD202600042901 is confirmed. Your total is seventeen hundred fifty-eight dollars and fifty cents. That'll hit your credit line, you're now at twenty-four thousand five hundred fifty-eight out of forty-five thousand.\n[Caller] Wait, you didn't even ask who I was.\n[Agent] Sorry, do you need anything else?\n[Caller] No, that's it.\n[Agent] Alright, have a good one.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

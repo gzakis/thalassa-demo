@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] I want to check my invoice status. Account AC44521.\n[Agent] Pulling it up. Current open invoice is INV20268233 for eight thousand two hundred twenty dollars, due April twenty-eighth. Current balance twenty-two thousand eight hundred out of forty-five thousand limit.\n[Caller] And I want to pay INV20268233 today by card.\n[Agent] Sure, go ahead with the card.\n[Caller] 4111222233334444, expires nine twenty-seven, CVV 442.\n[Agent] Processed eight thousand two hundred twenty dollars on card ending 4444. Done.\n[Caller] Thanks.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

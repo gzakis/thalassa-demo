@@ -1,0 +1,43 @@
+{
+  "type": "policy",
+  "title": "Thalassa Seafoods — Account_And_Billing Policy",
+  "customer_name": "Thalassa Seafoods",
+  "sections": [
+    {
+      "heading": "1. Policy Statement",
+      "content": "1.1 Thalassa Seafoods is committed to transparent, equitable, and compliant billing practices across all wholesale customer accounts.\n1.2 This policy governs credit limits, invoice issuance, payment terms, dispute handling, and account status management."
+    },
+    {
+      "heading": "2. Scope & Applicability",
+      "content": "2.1 This policy applies to all customer accounts regardless of business type (restaurant, hotel, catering, cruise line, fish market, institutional).\n2.2 It applies to all invoices, statements, credits, refunds, and dispute resolutions.\n2.3 Agents, Billing specialists, and automated billing systems must comply."
+    },
+    {
+      "heading": "3. Definitions",
+      "content": "3.1 \"Credit Limit\" — the maximum open balance the account may carry at any time.\n3.2 \"Available Credit\" — credit_limit minus current_balance.\n3.3 \"Courtesy Credit Extension\" — a temporary 48-hour lift of the credit limit by up to 20% for a single order.\n3.4 \"Net 14 / Net 30\" — standard payment terms; invoice due 14 or 30 days from invoice date.\n3.5 \"Past Due\" — any invoice not paid by due_date; days_past_due counted from the day after."
+    },
+    {
+      "heading": "4. Business Rules & Procedures",
+      "content": "4.1 Standard payment terms: Net 14. Net 30 terms are available after 12 months of clean payment history.\n4.2 Credit limits are reviewed every 12 months or on request. Limit increases require 3 months of consistent utilization and clean payment history.\n4.3 Invoices are issued at delivery for transactional accounts and weekly (Friday) consolidated for high-volume accounts.\n4.4 Invoice disputes must be filed within 30 days of the invoice date.\n4.5 A 1.5% monthly late fee applies to past-due balances over 15 days.\n4.6 Accounts past due 30+ days have ordering paused until arrangement is made.\n4.7 Courtesy credit extension: up to 20% of credit limit, 48 hours, for accounts with 12+ months clean history, no current past-due, and order value under 25% of credit limit. One extension per rolling 90-day period.\n4.8 Credit card payments over $500 incur a 2.5% processing fee; ACH transfers are free."
+    },
+    {
+      "heading": "5. Compliance Requirements",
+      "content": "5.1 All account actions require authentication by account number, PIN, and EIN last 4 (for financial data).\n5.2 Payment card data must comply with PCI DSS v4.0.\n5.3 Account records are retained for 7 years.\n5.4 Credit decisions must be documented with date, amount, justification, and approver.\n5.5 Dispute resolutions must be documented and communicated in writing to the buyer within 5 business days."
+    },
+    {
+      "heading": "6. Grace Periods & Exceptions",
+      "content": "6.1 Grace period for on-time payment: invoices paid within 3 days of due_date are considered on-time for credit-review purposes.\n6.2 Late fees are assessed on the 16th day past due.\n6.3 Account suspension occurs at 30 days past due; reinstatement requires payment of the past-due balance plus late fees.\n6.4 First three invoices on a new account receive an automatic 48-hour on-time grace period."
+    },
+    {
+      "heading": "7. Approval Thresholds",
+      "content": "7.1 Courtesy credit extension up to 20% over limit: agent may offer; Billing confirms.\n7.2 Credit limit increases up to 25% of current limit: Billing specialist may approve.\n7.3 Credit limit increases over 25%: Billing supervisor approval.\n7.4 Invoice disputes up to $500: agent may log and Billing resolves within 5 business days.\n7.5 Invoice disputes $500 to $2,500: Billing supervisor approval required.\n7.6 Invoice disputes over $2,500: Billing manager approval.\n7.7 Refunds up to $500: Billing specialist approval.\n7.8 Refunds over $500: Billing manager approval."
+    },
+    {
+      "heading": "8. Data Privacy & Handling",
+      "content": "8.1 The account PIN and EIN must never be read aloud.\n8.2 Only the last 4 digits of payment cards may appear in invoices or call notes.\n8.3 Bank account numbers are masked after initial entry.\n8.4 Financial information must not be disclosed to unauthenticated callers under any circumstance.\n8.5 Internal emails containing account financial data must be encrypted in transit per company policy."
+    },
+    {
+      "heading": "9. Regulatory References",
+      "content": "9.1 PCI DSS v4.0 — Payment Card Industry Data Security Standard\n9.2 CFPB Regulation E — Electronic Fund Transfers\n9.3 IRS recordkeeping requirements (26 CFR 1.6001-1)\n9.4 Fair Debt Collection Practices Act (where applicable)\n9.5 Thalassa Company Policy Manual Section 4.2 — Financial Transactions"
+    }
+  ]
+}

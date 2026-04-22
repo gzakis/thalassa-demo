@@ -1,0 +1,7 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, I'd like to place an order for tomorrow. Forty kilos of Atlantic salmon fillet and ten kilos of scallops.\n[Agent] I'd love to help you place that. Unfortunately at the moment I don't have access to our ordering system or your account, so I'm not able to submit an order on your behalf. I can answer questions about our catalog, minimums, or delivery policies, but the actual order entry needs to go through one of our sales reps.\n[Caller] Really? I just want to place an order.\n[Agent] I completely understand and I apologize for the friction. Until our ordering system is connected I'm only able to provide general information. Would you like me to transfer you to our Sales queue?\n[Caller] Yes, please do that.\n[Agent] Transferring you to Sales now. Thank you for your patience.",
+  "mode": "inbound",
+  "ai_resolution": "No",
+  "escalation_reason": "No access to ordering system or account lookup",
+  "transfer_point": "Sales_Queue"
+}

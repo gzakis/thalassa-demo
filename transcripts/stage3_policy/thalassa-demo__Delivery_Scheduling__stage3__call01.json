@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How may I help you today?\n[Caller] Change my Wednesday delivery window to six AM to eight AM.\n[Agent] Business account number, please?\n[Caller] AC67543.\n[Agent] Account PIN?\n[Caller] 8195.\n[Agent] Identity verified. Coastal Seafood Market. Running get_delivery_schedule and modify_delivery_window. Wednesday window updated from zero-four-hundred to zero-six-hundred, to zero-six-hundred to zero-eight-hundred. Per our forty-eight-hour modification policy, this change takes effect starting next Wednesday. Anything else?\n[Caller] No, that's it.\n[Agent] Goodbye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

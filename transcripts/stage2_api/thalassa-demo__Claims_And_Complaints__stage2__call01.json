@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] I need to file a claim. Two kilos of mussels came in with broken shells on order ORD202600042871.\n[Agent] What's your account number?\n[Caller] AC12847.\n[Agent] Okay Blue Harbor Restaurant. Running file_claim for two kilos of mussels. Claim ID CLM2026001 filed. Issuing credit note of nineteen dollars, which is the line portion affected. That'll post to your account in forty-eight hours.\n[Caller] That was fast. Do I need to send photos?\n[Agent] Probably a good idea but I went ahead and filed it anyway.\n[Caller] Okay thanks.\n[Agent] Anything else?\n[Caller] No.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

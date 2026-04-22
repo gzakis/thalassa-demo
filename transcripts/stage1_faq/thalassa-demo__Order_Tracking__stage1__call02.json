@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, can you explain your driver contact protocol? My overnight receiver wants to know what to expect.\n[Agent] Of course. Our drivers reach out to the receiving contact on file about fifteen minutes before arrival via call or text. If the dock is gated or requires a code we flag that on the delivery ticket so the driver has it in advance.\n[Caller] And what if my receiver isn't there, what happens?\n[Agent] If the contact isn't reachable, the driver will wait up to fifteen minutes at the dock. After that the product is returned to the truck cold box and a redelivery is attempted later the same morning, or we can arrange credit and a next-day reship.\n[Caller] Good to know. And where can I see the temperature log?\n[Agent] Temperature logs are attached to every delivery in the Thalassa customer portal under Order History. Each log shows the fifteen-minute readings from dock to doorstep.\n[Caller] Thanks, that's all I needed.\n[Agent] My pleasure. Have a good day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

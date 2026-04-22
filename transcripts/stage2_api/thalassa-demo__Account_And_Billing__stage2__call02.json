@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thalassa, how can I help?\n[Caller] I want to see payment history on account AC12847.\n[Agent] Blue Harbor Restaurant. Running get_payment_history. Last five payments: twenty-eight hundred forty dollars fifty cents on April tenth for INV20268201, nineteen hundred thirty on March twenty-eighth, twenty-two eighty on March fifteenth, fifteen ninety on March first, and twenty-one forty on February eighteenth.\n[Caller] Credit limit and current balance?\n[Agent] Fifteen thousand limit, eight thousand four hundred fifty current balance.\n[Caller] And the EIN on file, last four?\n[Agent] Seven-seven-four-two.\n[Caller] Great, thanks.\n[Agent] Bye.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

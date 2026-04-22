@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, how does credit limit work and what if I need more?\n[Agent] Each account has a credit limit set at onboarding based on business size, references, and volume. If you're approaching or at your limit and need a one-time increase or extension, our Billing team can review your payment history and authorize an adjustment.\n[Caller] What about if I'm past due, can I still order?\n[Agent] Generally, orders pause when an account goes more than ten days past due. Billing can reactivate ordering once a payment is made or a payment plan is arranged.\n[Caller] Okay. And is there a grace period before late fees?\n[Agent] Yes, we offer a seven-day grace period after the due date before late fees begin to accrue.\n[Caller] Thanks, very helpful.\n[Agent] You're welcome. Have a good day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}

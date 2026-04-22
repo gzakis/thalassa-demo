@@ -1,0 +1,5 @@
+{
+  "diarized_transcript": "[Agent] Thank you for calling Thalassa Seafoods. How can I help you today?\n[Caller] Hi, how do I see your daily catalog and pricing?\n[Agent] Great question. The daily catalog is published each morning at five AM on our customer portal and is also emailed to accounts on our daily catalog list. It shows species, grade, availability, and today's wholesale price per kilo.\n[Caller] And is pricing locked when I place an order?\n[Agent] Yes. The market price shown at the moment you place the order is locked for that order, even if the market shifts before delivery.\n[Caller] Okay. Any seasonal items I should know about for April?\n[Agent] April is peak season for Mediterranean sea bass and branzino. Octopus is also very strong this time of year. Dover sole availability can be tight in April because of spawning cycles.\n[Caller] Helpful. Thanks!\n[Agent] You're welcome. Have a great day.",
+  "mode": "inbound",
+  "ai_resolution": "Yes"
+}
